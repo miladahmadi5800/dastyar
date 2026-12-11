@@ -1,0 +1,17 @@
+{
+  "name": "dastyar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build scripts for the Dastyar WordPress plugin.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build:js": "esbuild assets/src/js/*.js --minify --target=es2017 --outdir=assets/dist --entry-names=[name].min",
+    "build:css": "esbuild assets/src/css/*.css --minify --outdir=assets/dist --entry-names=[name].min",
+    "build": "npm run build:js && npm run build:css",
+    "check": "node --check assets/src/js/widget.js && node --check assets/src/js/admin-settings.js && node --check assets/src/js/admin-inbox.js",
+    "zip": "npm run build && sh bin/zip.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

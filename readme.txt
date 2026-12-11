@@ -1,0 +1,55 @@
+=== Dastyar – Smart Site Assistant ===
+Contributors: miladahmadi
+Tags: chatbot, live chat, ai, customer support, woocommerce
+Requires at least: 6.4
+Tested up to: 6.9
+Requires PHP: 8.1
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A chat assistant that answers visitors from your own site content and hands the conversation to you for a live reply.
+
+== Description ==
+
+Dastyar reads your posts, pages, WooCommerce products, custom post types, Elementor pages and FAQ, and answers visitors from them. When a visitor wants a person, they leave a name and phone number and you reply live from the dashboard. AI answers are optional and work with any OpenAI-compatible API. The answers stay grounded in your content, and the key never reaches the browser.
+
+* Works with any theme, RTL ready, translatable (Persian included)
+* Reads WooCommerce prices, stock and attributes
+* Ready answers with keywords and placeholders
+* Live chat hand-off with e-mail and Telegram alerts
+* WhatsApp, Telegram, phone and contact-page fallbacks
+* No jQuery, one small deferred script, page-cache friendly
+* Encrypted secrets, rate limits, daily AI cap, clean uninstall
+
+= External services =
+
+If you enable **AI answers**, the visitor's question, recent messages and the matching parts of your public site content are sent to the API endpoint you configure (by default OpenAI: https://openai.com/policies/terms-of-use, https://openai.com/policies/privacy-policy). Nothing is sent while AI is off.
+
+If you add a **Telegram bot token** and chat ID, new-conversation alerts (visitor name, phone, message and an admin link) are sent through the Telegram Bot API: https://telegram.org/tos, https://telegram.org/privacy.
+
+== Installation ==
+
+1. Upload the plugin and activate it.
+2. Go to Dastyar → Settings and fill in Business information.
+3. Optional: add `define( 'DASTYAR_AI_KEY', 'YOUR_API_KEY_HERE' );` to wp-config.php and enable AI answers.
+
+== Frequently Asked Questions ==
+
+= Does it work without AI? =
+Yes. It answers from your ready answers and the most relevant sentence of your pages, with links.
+
+= Will it show private content? =
+No. Only published, non-password-protected content of public post types is read. You can exclude IDs too.
+
+= Does it work with page caching? =
+Yes. Answers are fetched from the REST API and the page only contains a small config.
+
+== Screenshots ==
+
+1. The assistant answering from site content and handing off to a person.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release.

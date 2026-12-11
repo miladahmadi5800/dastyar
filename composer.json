@@ -1,0 +1,27 @@
+{
+  "name": "miladahmadi5800/dastyar",
+  "description": "Smart site assistant for WordPress: answers visitors from your own content and hands off to live chat.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    { "name": "Milad Ahmadi", "homepage": "https://miladahmadi.ir" }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "ext-sodium": "*"
+  },
+  "require-dev": {
+    "wp-coding-standards/wpcs": "^3.1",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "fix": "phpcbf"
+  }
+}

@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] – 2026-12-11
+
+### Added
+- Chat widget, vanilla JS, RTL-aware, accessible, mobile full-screen.
+- Content index of all public post types, including Elementor text, taxonomy terms, WooCommerce price/stock/SKU/attributes and optional public custom fields; auto-update on save, background rebuild.
+- Answer pipeline: person request → ready answers → optional AI (any OpenAI-compatible API) → best sentence + links → person offer.
+- Live hand-off with inbox, e-mail and Telegram alerts, WhatsApp/Telegram/phone/contact fallbacks.
+- Encrypted secret storage (libsodium), env/constant support, rate limits, daily AI cap, honeypot.
+- Persian (fa_IR) translation.
+
+[1.0.0]: https://github.com/miladahmadi5800/dastyar/releases/tag/v1.0.0

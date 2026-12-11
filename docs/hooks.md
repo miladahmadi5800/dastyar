@@ -1,0 +1,54 @@
+# Hooks
+
+All filters are prefixed with `dastyar_`.
+
+## Content
+
+### `dastyar_document`
+What Dastyar reads from a post, just before it is indexed.
+
+```php
+apply_filters( 'dastyar_document', array $doc, WP_Post $post );
+// $doc = [ 'title' => string, 'url' => string, 'meta' => string (one "Label: value" per line), 'body' => string ]
+```
+
+Lines in `meta` that start with the translated word *Price* or *Availability* are shown together with the answer and next to links.
+
+### `dastyar_index_post`
+Return `false` to keep a post out of the index.
+
+```php
+add_filter( 'dastyar_index_post', fn( $ok, $post ) => $ok && ! has_term( 'internal', 'category', $post ), 10, 2 );
+```
+
+### `dastyar_post_types`
+The post types that are read. Default: the types chosen in the settings, or every public type except attachments.
+
+## Answers
+
+### `dastyar_answer`
+`[ 'type' => 'answer'|'answer_handoff'|'handoff'|'nomatch', 'text' => string, 'links' => [ [ 'title', 'url', 'note' ] ] ]`
+
+### `dastyar_placeholders`
+Placeholders for ready answers. Default: `{site_name}`, `{site_url}`, `{phone}`, `{whatsapp}`, `{contact_url}`, `{business_info}`.
+
+```php
+add_filter( 'dastyar_placeholders', function ( $map ) {
+	$map['{hours}'] = 'Sat–Thu 9:00–18:00';
+	return $map;
+} );
+```
+
+### `dastyar_ai_messages`
+The messages sent to the AI API (system prompt with context, recent history, question).
+
+## Widget and access
+
+### `dastyar_widget_config`
+The config object printed for the widget. **Never add secrets.**
+
+### `dastyar_show_widget`
+Return `false` to hide the widget, e.g. `add_filter( 'dastyar_show_widget', fn() => ! is_checkout() );`.
+
+### `dastyar_capability`
+The capability needed for the Conversations inbox and its REST routes. Default `edit_others_posts`.

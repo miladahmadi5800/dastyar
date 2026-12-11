@@ -2,35 +2,33 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dastyar 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/miladahmadi5800/dastyar/issues\n"
-"POT-Creation-Date: 2026-12-11 18:34+0000\n"
+"POT-Creation-Date: 2026-12-11 19:33+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: dastyar\n"
 
-#: includes/class-responder.php:52
-#: includes/class-responder.php:86
-#: includes/class-responder.php:186
-#: includes/class-responder.php:187
+#: includes/class-responder.php:76
+msgid "I couldn't find an exact answer to that. Would you like to talk to a person?"
+msgstr ""
+
+#: includes/class-responder.php:104
+#: includes/class-responder.php:204
+#: includes/class-responder.php:205
 #: includes/class-indexer.php:149
 msgid "Price"
 msgstr ""
 
-#: includes/class-responder.php:52
-#: includes/class-responder.php:86
+#: includes/class-responder.php:104
 #: includes/class-indexer.php:151
 msgid "Availability"
-msgstr ""
-
-#: includes/class-responder.php:58
-msgid "I couldn't find an exact answer to that. Would you like to talk to a person?"
 msgstr ""
 
 #: includes/class-conversations.php:49
 msgid "The visitor asked to talk to you."
 msgstr ""
 
-#: includes/class-conversations.php:150
+#: includes/class-conversations.php:152
 msgid "Conversation closed."
 msgstr ""
 
@@ -62,36 +60,36 @@ msgstr ""
 msgid "How can I contact you?"
 msgstr ""
 
-#: includes/class-settings.php:54
+#: includes/class-settings.php:55
 #: includes/admin/class-admin.php:141
 msgid "Talk to a person"
 msgstr ""
 
-#: includes/class-settings.php:55
+#: includes/class-settings.php:56
 msgid "talk to a person\nhuman\noperator\nagent\nsupport\ncall me"
 msgstr ""
 
-#: includes/class-settings.php:132
+#: includes/class-settings.php:133
 msgid "Contact"
 msgstr ""
 
-#: includes/class-settings.php:133
+#: includes/class-settings.php:134
 msgid "phone, contact, call, address, email, working hours"
 msgstr ""
 
-#: includes/class-settings.php:134
+#: includes/class-settings.php:135
 msgid "You can reach us here:\n{business_info}"
 msgstr ""
 
-#: includes/class-settings.php:137
+#: includes/class-settings.php:138
 msgid "Greeting"
 msgstr ""
 
-#: includes/class-settings.php:138
+#: includes/class-settings.php:139
 msgid "hi, hello, hey, good morning"
 msgstr ""
 
-#: includes/class-settings.php:139
+#: includes/class-settings.php:140
 msgid "Hello! How can I help you today?"
 msgstr ""
 
@@ -176,7 +174,7 @@ msgid "Call"
 msgstr ""
 
 #: includes/class-frontend.php:129
-#: includes/admin/class-admin.php:341
+#: includes/admin/class-admin.php:342
 msgid "Contact page"
 msgstr ""
 
@@ -383,7 +381,7 @@ msgid "Loaded from %s (recommended)."
 msgstr ""
 
 #: includes/admin/class-admin.php:200
-#: includes/admin/class-admin.php:386
+#: includes/admin/class-admin.php:387
 msgid "Remove"
 msgstr ""
 
@@ -502,190 +500,198 @@ msgid "Also read custom fields"
 msgstr ""
 
 #: includes/admin/class-admin.php:299
-msgid "Never read these IDs"
+msgid "Extra fields"
 msgstr ""
 
 #: includes/admin/class-admin.php:299
+msgid "Fields your theme or plugins keep (even private ones starting with “_”). One per line: <code>meta_key | Label</code>, e.g. <code>_price | Price</code>. Use the label “Price” (in your site language) to show the value next to answers and links."
+msgstr ""
+
+#: includes/admin/class-admin.php:300
+msgid "Never read these IDs"
+msgstr ""
+
+#: includes/admin/class-admin.php:300
 msgid "Comma separated post / page IDs."
 msgstr ""
 
-#: includes/admin/class-admin.php:300
+#: includes/admin/class-admin.php:301
 msgid "Business information"
 msgstr ""
 
-#: includes/admin/class-admin.php:300
+#: includes/admin/class-admin.php:301
 msgid "Address, opening hours, phone, delivery, guarantees… Used in answers and by the AI."
 msgstr ""
 
-#: includes/admin/class-admin.php:301
+#: includes/admin/class-admin.php:302
 msgid "Links per answer"
 msgstr ""
 
-#: includes/admin/class-admin.php:305
+#: includes/admin/class-admin.php:306
 msgid "Try it"
 msgstr ""
 
-#: includes/admin/class-admin.php:307
+#: includes/admin/class-admin.php:308
 msgid "Test question"
 msgstr ""
 
-#: includes/admin/class-admin.php:308
+#: includes/admin/class-admin.php:309
 msgid "Ask a question like a customer…"
 msgstr ""
 
-#: includes/admin/class-admin.php:309
+#: includes/admin/class-admin.php:310
 msgid "Test"
 msgstr ""
 
-#: includes/admin/class-admin.php:316
+#: includes/admin/class-admin.php:317
 msgid "Ready answers are used first when the question contains one of the keywords. Placeholders: <code>{site_name}</code> <code>{phone}</code> <code>{whatsapp}</code> <code>{contact_url}</code> <code>{business_info}</code>"
 msgstr ""
 
-#: includes/admin/class-admin.php:327
+#: includes/admin/class-admin.php:328
 msgid "Add answer"
 msgstr ""
 
-#: includes/admin/class-admin.php:333
+#: includes/admin/class-admin.php:334
 msgid "Live chat"
 msgstr ""
 
-#: includes/admin/class-admin.php:333
+#: includes/admin/class-admin.php:334
 msgid "Visitors leave their name and phone and you answer them from the Conversations page."
 msgstr ""
 
-#: includes/admin/class-admin.php:333
+#: includes/admin/class-admin.php:334
 msgid "Let visitors chat with you on the site"
 msgstr ""
 
-#: includes/admin/class-admin.php:334
+#: includes/admin/class-admin.php:335
 msgid "Button text"
 msgstr ""
 
-#: includes/admin/class-admin.php:335
+#: includes/admin/class-admin.php:336
 msgid "Phrases that mean “I want a person”"
 msgstr ""
 
-#: includes/admin/class-admin.php:335
+#: includes/admin/class-admin.php:336
 msgid "One per line."
 msgstr ""
 
-#: includes/admin/class-admin.php:336
+#: includes/admin/class-admin.php:337
 msgid "Wait before showing other ways (minutes)"
 msgstr ""
 
-#: includes/admin/class-admin.php:337
+#: includes/admin/class-admin.php:338
 msgid "Notification e-mail"
 msgstr ""
 
-#: includes/admin/class-admin.php:337
+#: includes/admin/class-admin.php:338
 msgid "Empty = site admin e-mail."
 msgstr ""
 
-#: includes/admin/class-admin.php:338
+#: includes/admin/class-admin.php:339
 msgid "WhatsApp number"
 msgstr ""
 
-#: includes/admin/class-admin.php:338
+#: includes/admin/class-admin.php:339
 msgid "International format without +, e.g. 989121234567"
 msgstr ""
 
-#: includes/admin/class-admin.php:339
+#: includes/admin/class-admin.php:340
 msgid "Telegram username"
 msgstr ""
 
-#: includes/admin/class-admin.php:340
+#: includes/admin/class-admin.php:341
 msgid "Phone"
 msgstr ""
 
-#: includes/admin/class-admin.php:342
+#: includes/admin/class-admin.php:343
 msgid "Telegram chat ID for alerts"
 msgstr ""
 
-#: includes/admin/class-admin.php:342
+#: includes/admin/class-admin.php:343
 msgid "Optional. Your numeric chat ID; needs a bot token below."
 msgstr ""
 
-#: includes/admin/class-admin.php:343
+#: includes/admin/class-admin.php:344
 msgid "Telegram bot token"
 msgstr ""
 
-#: includes/admin/class-admin.php:343
+#: includes/admin/class-admin.php:344
 msgid "Optional. From @BotFather."
 msgstr ""
 
-#: includes/admin/class-admin.php:349
+#: includes/admin/class-admin.php:350
 msgid "Without AI the assistant answers from your ready answers and the most relevant part of your pages. With AI it writes natural answers — but only from your site content. The key stays on your server and is never sent to the browser."
 msgstr ""
 
-#: includes/admin/class-admin.php:352
+#: includes/admin/class-admin.php:353
 msgid "AI answers"
 msgstr ""
 
-#: includes/admin/class-admin.php:352
+#: includes/admin/class-admin.php:353
 msgid "Use AI to write answers"
 msgstr ""
 
-#: includes/admin/class-admin.php:353
+#: includes/admin/class-admin.php:354
 msgid "API key"
 msgstr ""
 
-#: includes/admin/class-admin.php:353
+#: includes/admin/class-admin.php:354
 msgid "Any OpenAI-compatible service."
 msgstr ""
 
-#: includes/admin/class-admin.php:354
+#: includes/admin/class-admin.php:355
 msgid "Endpoint"
 msgstr ""
 
-#: includes/admin/class-admin.php:354
+#: includes/admin/class-admin.php:355
 msgid "Chat-completions URL (HTTPS). OpenAI, OpenRouter, Groq, a self-hosted gateway…"
 msgstr ""
 
-#: includes/admin/class-admin.php:355
+#: includes/admin/class-admin.php:356
 msgid "Model"
 msgstr ""
 
-#: includes/admin/class-admin.php:356
+#: includes/admin/class-admin.php:357
 msgid "Daily limit"
 msgstr ""
 
-#: includes/admin/class-admin.php:356
+#: includes/admin/class-admin.php:357
 msgid "Maximum AI answers per day. Protects your bill. 0 = off."
 msgstr ""
 
-#: includes/admin/class-admin.php:357
+#: includes/admin/class-admin.php:358
 msgid "Extra instructions"
 msgstr ""
 
-#: includes/admin/class-admin.php:357
+#: includes/admin/class-admin.php:358
 msgid "Tone, things to always mention, things to never say…"
 msgstr ""
 
-#: includes/admin/class-admin.php:365
+#: includes/admin/class-admin.php:366
 msgid "Hide on pages"
 msgstr ""
 
-#: includes/admin/class-admin.php:365
+#: includes/admin/class-admin.php:366
 msgid "Comma separated page IDs (e.g. checkout)."
 msgstr ""
 
-#: includes/admin/class-admin.php:366
+#: includes/admin/class-admin.php:367
 msgid "On uninstall"
 msgstr ""
 
-#: includes/admin/class-admin.php:366
+#: includes/admin/class-admin.php:367
 msgid "Keep settings and conversations when the plugin is deleted"
 msgstr ""
 
-#: includes/admin/class-admin.php:382
+#: includes/admin/class-admin.php:383
 msgid "Topic"
 msgstr ""
 
-#: includes/admin/class-admin.php:383
+#: includes/admin/class-admin.php:384
 msgid "Keywords (comma separated)"
 msgstr ""
 
-#: includes/admin/class-admin.php:385
+#: includes/admin/class-admin.php:386
 msgid "Answer"
 msgstr ""
 

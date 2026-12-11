@@ -157,7 +157,7 @@ final class Admin {
 				echo '<label><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( self::name( $key ) ) . '" value="1" ' . checked( (bool) $value, true, false ) . '> ' . esc_html( $extra['text'] ?? '' ) . '</label>';
 				break;
 			case 'textarea':
-				echo '<textarea class="large-text" rows="' . (int) ( $extra['rows'] ?? 4 ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( self::name( $key ) ) . '">' . esc_textarea( (string) $value ) . '</textarea>';
+				echo '<textarea class="large-text" rows="' . (int) ( $extra['rows'] ?? 4 ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( self::name( $key ) ) . '" dir="' . esc_attr( $extra['dir'] ?? 'auto' ) . '">' . esc_textarea( (string) $value ) . '</textarea>';
 				break;
 			case 'select':
 				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( self::name( $key ) ) . '">';
@@ -296,6 +296,7 @@ final class Admin {
 						</tr>
 						<?php
 						self::field( 'checkbox', 'include_meta', __( 'Custom fields', 'dastyar' ), __( 'Only public fields (names not starting with “_”) with short text values are read.', 'dastyar' ), array( 'text' => __( 'Also read custom fields', 'dastyar' ) ) );
+						self::field( 'textarea', 'extra_fields', __( 'Extra fields', 'dastyar' ), __( 'Fields your theme or plugins keep (even private ones starting with “_”). One per line: <code>meta_key | Label</code>, e.g. <code>_price | Price</code>. Use the label “Price” (in your site language) to show the value next to answers and links.', 'dastyar' ), array( 'rows' => 4, 'dir' => 'ltr' ) );
 						self::field( 'text', 'exclude_ids', __( 'Never read these IDs', 'dastyar' ), __( 'Comma separated post / page IDs.', 'dastyar' ), array( 'dir' => 'ltr' ) );
 						self::field( 'textarea', 'business_info', __( 'Business information', 'dastyar' ), __( 'Address, opening hours, phone, delivery, guarantees… Used in answers and by the AI.', 'dastyar' ), array( 'rows' => 6 ) );
 						self::field( 'number', 'max_links', __( 'Links per answer', 'dastyar' ), '', array( 'min' => 0, 'max' => 6 ) );

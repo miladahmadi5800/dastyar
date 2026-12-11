@@ -94,7 +94,7 @@ final class Text {
 	 * @param string[] $tokens Query tokens.
 	 */
 	public static function snippet( string $text, array $tokens, int $max = 320 ): string {
-		$sentences = preg_split( '/(?<=[\.\!\?؟\n])\s+/u', $text ) ?: array( $text );
+		$sentences = preg_split( '/(?<=[\.\!\?؟])\s+|\s*\n\s*/u', $text ) ?: array( $text );
 		$best      = '';
 		$best_s    = -1;
 		foreach ( $sentences as $i => $s ) {
@@ -107,7 +107,10 @@ final class Text {
 			}
 			if ( $score > $best_s ) {
 				$best_s = $score;
-				$best   = trim( $s . ( isset( $sentences[ $i + 1 ] ) && mb_strlen( $s ) < 120 ? ' ' . $sentences[ $i + 1 ] : '' ) );
+				$next   = $sentences[ $i + 1 ] ?? '';
+				// Add the next sentence when this one is short, but never a bare heading ("FAQ:").
+				$add    = '' !== $next && ( str_ends_with( rtrim( $s ), ':' ) || ( mb_strlen( $s ) < 120 && ! str_ends_with( rtrim( $next ), ':' ) ) );
+				$best   = trim( $s . ( $add ? ' ' . $next : '' ) );
 			}
 		}
 		return mb_strlen( $best ) > $max ? rtrim( mb_substr( $best, 0, $max ) ) . '…' : $best;

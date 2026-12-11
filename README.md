@@ -21,7 +21,7 @@
 - نوشته‌ها، برگه‌ها، محصولات ووکامرس و هر نوع محتوای سفارشی (خدمات، نمونه‌کار و…) را می‌خواند.
 - متن صفحه‌های ساخته‌شده با المنتور را هم می‌خواند.
 - از محصولات ووکامرس قیمت، موجودی، شناسه محصول و ویژگی‌ها را برمی‌دارد.
-- در صورت تمایل، فیلدهای سفارشی عمومی هم خوانده می‌شوند.
+- در صورت تمایل، فیلدهای سفارشی هم خوانده می‌شوند؛ حتی فیلدهای خصوصی قالب یا افزونه‌ها (مثل قیمت خدمت) با بخش «فیلدهای اضافه».
 - با هر بار ذخیره یک مطلب، اطلاعاتش خودکار به‌روز می‌شود.
 - پیش‌نویس‌ها و صفحه‌های رمزدار هرگز خوانده نمی‌شوند.
 
@@ -38,6 +38,10 @@
 - از منوی **دستیار ← گفتگوها** جواب می‌دهید و پاسخ همان لحظه در چت مشتری نمایش داده می‌شود.
 - اگر تا چند دقیقه کسی جواب ندهد، لینک واتساپ، تلگرام، تماس تلفنی و صفحه تماس به مشتری نشان داده می‌شود.
 - گفتگو با رفتن به صفحه دیگر سایت از دست نمی‌رود.
+
+![مراحل گفتگو در موبایل](docs/screenshot-mobile.png)
+
+![صندوق گفتگوها در پیشخوان وردپرس](docs/screenshot-admin.png)
 
 ### ۴. سبک و سریع است
 - بدون jQuery و بدون هیچ کتابخانه‌ای.
@@ -105,7 +109,7 @@ AI is optional. Without it, Dastyar answers from ready answers and the most rele
 ## Features
 
 - **Works on any site and any theme.** Install, activate, done. The widget is RTL-aware and fully translatable (Persian included).
-- **Knows your site.** It indexes every public post type: titles, content, excerpts, Elementor text, categories and tags, WooCommerce price, stock, SKU and attributes, and optionally public custom fields. The index updates when you save content, and a full rebuild runs in the background.
+- **Knows your site.** It indexes every public post type: titles, content, excerpts, Elementor text, categories and tags, WooCommerce price, stock, SKU and attributes, optionally public custom fields, and any field you list by name under *Extra fields* (even private ones such as a theme's `_price`). The index updates when you save content, and a full rebuild runs in the background.
 - **Answers in this order:** wants a person → ready answers (FAQ with keywords) → AI with your content as context (optional) → best matching sentence plus links (with product prices) → offer a person.
 - **Live hand-off.** The visitor leaves a name and phone number, you get an e-mail (and optionally a Telegram alert), and you reply from **Dastyar → Conversations**. The reply appears in the visitor's widget. If nobody answers within *n* minutes, WhatsApp, Telegram, phone and contact-page links are shown.
 - **Lean.** No jQuery and no libraries. One small deferred script and one stylesheet. Nothing is printed into the page except a small config object, so it works behind full-page caches.

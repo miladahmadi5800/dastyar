@@ -10,6 +10,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Answer pipeline: person request → ready answers → optional AI (any OpenAI-compatible API) → best sentence + links → person offer.
 - Live hand-off with inbox, e-mail and Telegram alerts, WhatsApp/Telegram/phone/contact fallbacks.
 - Encrypted secret storage (libsodium), env/constant support, rate limits, daily AI cap, honeypot.
+- *Extra fields* setting: read any custom field by name (also private theme fields such as `_price`), including repeater lists.
 - Persian (fa_IR) translation.
 
 [1.0.0]: https://github.com/miladahmadi5800/dastyar/releases/tag/v1.0.0

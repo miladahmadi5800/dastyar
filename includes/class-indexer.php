@@ -174,6 +174,24 @@ final class Indexer {
 			}
 		}
 
+		// Fields the owner listed by name (may be private, e.g. "_price | Price"); lists are read row by row.
+		foreach ( Settings::extra_fields() as $key => $label ) {
+			$value = get_post_meta( $post->ID, $key, true );
+			if ( is_array( $value ) ) {
+				$rows = self::flatten( $value );
+				if ( $rows ) {
+					$body[] = $label . ":\n" . implode( "\n", $rows );
+				}
+			} elseif ( is_scalar( $value ) && '' !== trim( (string) $value ) ) {
+				$text = Text::plain( (string) $value );
+				if ( mb_strlen( $text ) <= 300 ) {
+					$meta[] = $label . ': ' . $text;
+				} else {
+					$body[] = $label . ":\n" . $text;
+				}
+			}
+		}
+
 		$doc = array(
 			'title' => $title,
 			'url'   => (string) get_permalink( $post ),
@@ -194,6 +212,26 @@ final class Indexer {
 			$doc['body'] = $doc['meta'] ? $doc['meta'] : $doc['title'];
 		}
 		return $doc;
+	}
+
+	/**
+	 * Lines of text from a list field (e.g. a repeater: [ [ 'q' => …, 'a' => … ], … ]).
+	 *
+	 * @return string[]
+	 */
+	private static function flatten( array $value ): array {
+		$rows = array();
+		foreach ( $value as $row ) {
+			if ( is_array( $row ) ) {
+				$parts = array_filter( array_map( static fn( $v ) => is_scalar( $v ) ? Text::plain( (string) $v ) : '', $row ) );
+				if ( $parts ) {
+					$rows[] = '• ' . implode( ': ', $parts );
+				}
+			} elseif ( is_scalar( $row ) && '' !== trim( (string) $row ) ) {
+				$rows[] = '• ' . Text::plain( (string) $row );
+			}
+		}
+		return array_slice( $rows, 0, 50 );
 	}
 
 	private static function elementor_text( string $json ): string {

@@ -65,7 +65,7 @@
 			var top = el('span', 'dastyar-chat__top');
 			top.appendChild(el('strong', null, r.name));
 			if (r.unread) {
-				top.appendChild(el('span', 'dastyar-chat__count', String(r.unread)));
+				top.appendChild(el('span', 'dastyar-chat__count', Number(r.unread).toLocaleString(document.documentElement.lang || undefined)));
 			}
 			b.appendChild(top);
 			b.appendChild(el('span', 'dastyar-chat__last', r.last));
@@ -196,6 +196,7 @@
 				thread.appendChild(form);
 				ta.focus();
 			}
+			box.scrollTop = box.scrollHeight;
 			refreshList();
 		}).catch(function (e) {
 			thread.textContent = e.message;

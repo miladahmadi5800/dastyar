@@ -235,6 +235,10 @@
 			return;
 		}
 		busy = true;
+		// Suggested questions only make sense before the first question.
+		Array.prototype.forEach.call(msgs.querySelectorAll('.dastyar__chips'), function (c) {
+			c.remove();
+		});
 		bubble('user', text);
 		history.push({ from: 'user', text: text });
 		setTyping(true);

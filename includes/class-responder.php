@@ -52,9 +52,20 @@ final class Responder {
 			$focus  = array_values( array_filter( $tokens, static fn( $t ) => ! str_contains( $title, $t ) ) );
 			$text   = Text::snippet( $top['content'], $focus ? $focus : $tokens );
 			$facts  = self::product_lines( (string) $top['meta'] );
-			if ( ! $facts && count( $focus ) < count( $tokens ) && '' !== trim( (string) $top['meta'] ) ) {
+			// Other facts of the page that answer the question directly (e.g. "Delivery: 3 weeks").
+			foreach ( explode( "\n", (string) $top['meta'] ) as $line ) {
+				$nl = Text::normalize( $line );
+				foreach ( $focus as $t ) {
+					if ( '' !== $nl && str_contains( $nl, $t ) && ! in_array( $line, $facts, true ) ) {
+						$facts[] = trim( $line );
+						break;
+					}
+				}
+			}
+			if ( count( $focus ) < count( $tokens ) && '' !== trim( (string) $top['meta'] ) ) {
 				// The visitor named the item (its title matched): show its key facts first.
-				$facts = array_slice( array_filter( array_map( 'trim', explode( "\n", (string) $top['meta'] ) ) ), 0, 4 );
+				$lines = array_slice( array_filter( array_map( 'trim', explode( "\n", (string) $top['meta'] ) ) ), 0, 4 );
+				$facts = array_values( array_unique( array_merge( $facts, $lines ) ) );
 			}
 			if ( $facts ) {
 				$text = trim( $top['title'] . "\n" . implode( "\n", $facts ) . "\n" . $text );

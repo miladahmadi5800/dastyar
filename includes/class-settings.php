@@ -47,6 +47,7 @@ final class Settings {
 			// Knowledge.
 			'post_types'       => array(),
 			'include_meta'     => false,
+			'extra_fields'     => '',
 			'exclude_ids'      => '',
 			'business_info'    => '',
 			'max_links'        => 3,
@@ -159,7 +160,7 @@ final class Settings {
 		foreach ( $texts as $k ) {
 			$out[ $k ] = isset( $in[ $k ] ) ? sanitize_text_field( $in[ $k ] ) : $d[ $k ];
 		}
-		$areas = array( 'welcome', 'quick', 'business_info', 'human_phrases', 'ai_instructions' );
+		$areas = array( 'welcome', 'quick', 'business_info', 'human_phrases', 'ai_instructions', 'extra_fields' );
 		foreach ( $areas as $k ) {
 			$out[ $k ] = isset( $in[ $k ] ) ? sanitize_textarea_field( $in[ $k ] ) : $d[ $k ];
 		}
@@ -207,11 +208,28 @@ final class Settings {
 
 		// Knowledge settings changed → rebuild the index in the background.
 		$old = get_option( self::OPTION, array() );
-		if ( ! is_array( $old ) || ( $old['post_types'] ?? null ) !== $out['post_types'] || ( $old['include_meta'] ?? null ) !== $out['include_meta'] || ( $old['exclude_ids'] ?? null ) !== $out['exclude_ids'] ) {
+		if ( ! is_array( $old ) || ( $old['post_types'] ?? null ) !== $out['post_types'] || ( $old['include_meta'] ?? null ) !== $out['include_meta'] || ( $old['exclude_ids'] ?? null ) !== $out['exclude_ids'] || ( $old['extra_fields'] ?? '' ) !== $out['extra_fields'] ) {
 			Indexer::schedule_full_rebuild();
 		}
 
 		self::flush();
+		return $out;
+	}
+
+	/**
+	 * Extra (also private) custom fields to read: one "meta_key | Label" per line.
+	 *
+	 * @return array<string,string> meta key => label.
+	 */
+	public static function extra_fields(): array {
+		$out = array();
+		foreach ( self::lines( 'extra_fields' ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+			$key   = preg_replace( '/[^A-Za-z0-9_\-]/', '', $parts[0] );
+			if ( '' !== $key ) {
+				$out[ $key ] = '' !== ( $parts[1] ?? '' ) ? $parts[1] : str_replace( array( '_', '-' ), ' ', trim( $key, '_' ) );
+			}
+		}
 		return $out;
 	}
 

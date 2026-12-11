@@ -228,7 +228,8 @@ final class Admin {
 				<section class="dastyar-panel" id="dastyar-panel-general" role="tabpanel" aria-labelledby="dastyar-tab-general">
 					<table class="form-table" role="presentation">
 						<?php
-						self::field( 'checkbox', 'enabled', __( 'Status', 'dastyar' ), '', array( 'text' => __( 'Show the assistant on the site', 'dastyar' ) ) );
+						self::field( 'checkbox', 'enabled', __( 'Status', 'dastyar' ), __( 'Turns the assistant off everywhere, including shortcodes.', 'dastyar' ), array( 'text' => __( 'Assistant is active', 'dastyar' ) ) );
+						self::field( 'checkbox', 'auto_show', __( 'On every page', 'dastyar' ), __( 'Adds the chat button to the site code, so it appears on all pages. Turn it off to show the assistant only where you place the shortcode.', 'dastyar' ), array( 'text' => __( 'Show the chat button on all pages automatically', 'dastyar' ) ) );
 						self::field( 'text', 'title', __( 'Title', 'dastyar' ) );
 						self::field( 'text', 'subtitle', __( 'Subtitle', 'dastyar' ) );
 						self::field( 'textarea', 'welcome', __( 'Welcome message', 'dastyar' ), '', array( 'rows' => 3 ) );
@@ -236,6 +237,15 @@ final class Admin {
 						self::field( 'textarea', 'quick', __( 'Quick questions', 'dastyar' ), __( 'One per line. Shown as buttons under the welcome message.', 'dastyar' ), array( 'rows' => 4 ) );
 						?>
 					</table>
+					<div class="dastyar-card">
+						<h2><?php esc_html_e( 'Shortcode', 'dastyar' ); ?></h2>
+						<p><?php esc_html_e( 'Show the assistant on any page, post or page-builder text block:', 'dastyar' ); ?></p>
+						<ul class="dastyar-codes">
+							<li><code>[dastyar]</code> <?php esc_html_e( 'a chat box inside the page', 'dastyar' ); ?></li>
+							<li><code>[dastyar height="480"]</code> <?php esc_html_e( 'the same box with a custom height (pixels)', 'dastyar' ); ?></li>
+							<li><code>[dastyar mode="floating"]</code> <?php esc_html_e( 'the floating chat button, on this page only', 'dastyar' ); ?></li>
+						</ul>
+					</div>
 				</section>
 
 				<section class="dastyar-panel" id="dastyar-panel-appearance" role="tabpanel" aria-labelledby="dastyar-tab-appearance" hidden>
@@ -363,6 +373,7 @@ final class Admin {
 				<section class="dastyar-panel" id="dastyar-panel-advanced" role="tabpanel" aria-labelledby="dastyar-tab-advanced" hidden>
 					<table class="form-table" role="presentation">
 						<?php
+						self::field( 'checkbox', 'hide_shop_pages', __( 'Shop pages', 'dastyar' ), __( 'WooCommerce and Easy Digital Downloads pages where the visitor is paying.', 'dastyar' ), array( 'text' => __( 'Hide on cart, checkout and account pages', 'dastyar' ) ) );
 						self::field( 'text', 'exclude_pages', __( 'Hide on pages', 'dastyar' ), __( 'Comma separated page IDs (e.g. checkout).', 'dastyar' ), array( 'dir' => 'ltr' ) );
 						self::field( 'checkbox', 'keep_data', __( 'On uninstall', 'dastyar' ), '', array( 'text' => __( 'Keep settings and conversations when the plugin is deleted', 'dastyar' ) ) );
 						?>

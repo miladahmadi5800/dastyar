@@ -27,6 +27,8 @@ final class Settings {
 		return array(
 			// General.
 			'enabled'          => true,
+			'auto_show'        => true,
+			'hide_shop_pages'  => true,
 			'title'            => __( 'Site assistant', 'dastyar' ),
 			'subtitle'         => __( 'Usually replies in a few minutes', 'dastyar' ),
 			'welcome'          => __( "Hi! I'm the assistant of this site.\nAsk me anything about our products, services, prices or how to reach us.", 'dastyar' ),
@@ -152,7 +154,7 @@ final class Settings {
 		$d   = self::defaults();
 		$out = array();
 
-		$bools = array( 'enabled', 'include_meta', 'live', 'ai_enabled', 'keep_data' );
+		$bools = array( 'enabled', 'auto_show', 'hide_shop_pages', 'include_meta', 'live', 'ai_enabled', 'keep_data' );
 		foreach ( $bools as $k ) {
 			$out[ $k ] = ! empty( $in[ $k ] );
 		}

@@ -48,7 +48,10 @@ The messages sent to the AI API (system prompt with context, recent history, que
 The config object printed for the widget. **Never add secrets.**
 
 ### `dastyar_show_widget`
-Return `false` to hide the widget, e.g. `add_filter( 'dastyar_show_widget', fn() => ! is_checkout() );`.
+Return `false` to keep the automatic floating button off a request, e.g. `add_filter( 'dastyar_show_widget', fn() => ! is_front_page() );`. The `[dastyar]` shortcode is not affected.
+
+### `dastyar_is_shop_flow`
+Whether the current page is a cart / checkout / account page (hidden when *Hide on cart, checkout and account pages* is on). Add your own payment pages here.
 
 ### `dastyar_capability`
 The capability needed for the Conversations inbox and its REST routes. Default `edit_others_posts`.

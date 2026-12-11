@@ -9,6 +9,21 @@
 	if (!C || document.getElementById('dastyar')) {
 		return;
 	}
+	// Where to show: a [dastyar] box in the page wins; otherwise the floating button
+	// (automatic, or asked for by [dastyar mode="floating"]).
+	var host = null;
+	var floating = !!C.auto;
+	Array.prototype.forEach.call(document.querySelectorAll('.dastyar-embed'), function (e) {
+		if (e.getAttribute('data-mode') === 'floating') {
+			floating = true;
+		} else if (!host) {
+			host = e;
+		}
+	});
+	if (!host && !floating) {
+		return;
+	}
+	var INLINE = !!host;
 	var T = C.i18n;
 	var KEY = 'dastyar:v1';
 	var started = Date.now();
@@ -80,7 +95,7 @@
 	}
 
 	/* ---------- build ---------- */
-	var root = el('div', { id: 'dastyar', class: 'dastyar dastyar--' + C.position + (C.rtl ? ' is-rtl' : ''), dir: C.rtl ? 'rtl' : 'ltr' });
+	var root = el('div', { id: 'dastyar', class: 'dastyar ' + (INLINE ? 'dastyar--inline is-open' : 'dastyar--' + C.position) + (C.rtl ? ' is-rtl' : ''), dir: C.rtl ? 'rtl' : 'ltr' });
 	var launcher = el('button', { type: 'button', class: 'dastyar__launcher', 'aria-label': T.open, 'aria-expanded': 'false', 'aria-controls': 'dastyar-panel' });
 	launcher.innerHTML = ICON_CHAT; // static SVG, no user data
 	var dot = el('span', { class: 'dastyar__dot', hidden: '' });
@@ -99,21 +114,23 @@
 	sendBtn.innerHTML = ICON_SEND;
 	var form = el('form', { class: 'dastyar__form' }, [input, sendBtn]);
 
-	var panel = el('div', { id: 'dastyar-panel', class: 'dastyar__panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'dastyar-title', hidden: '' }, [
+	var panel = el('div', INLINE ? { id: 'dastyar-panel', class: 'dastyar__panel', role: 'region', 'aria-labelledby': 'dastyar-title' } : { id: 'dastyar-panel', class: 'dastyar__panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'dastyar-title', hidden: '' }, [
 		el('div', { class: 'dastyar__head' }, [
 			avatar,
 			el('div', { class: 'dastyar__heading' }, [
 				el('strong', { id: 'dastyar-title', text: C.title }),
 				C.subtitle ? el('span', { text: C.subtitle }) : null
 			]),
-			closeBtn
+			INLINE ? null : closeBtn
 		]),
 		msgs,
 		form
 	]);
 
 	root.appendChild(panel);
-	root.appendChild(launcher);
+	if (!INLINE) {
+		root.appendChild(launcher);
+	}
 
 	/* ---------- messages ---------- */
 	function scroll() {
@@ -421,6 +438,9 @@
 	}
 
 	function close() {
+		if (INLINE) {
+			return;
+		}
 		opened = false;
 		panel.hidden = true;
 		root.classList.remove('is-open');
@@ -486,7 +506,7 @@
 	}
 
 	var teaser = null;
-	if (C.hint && !(state && state.seen)) {
+	if (!INLINE && C.hint && !(state && state.seen)) {
 		teaser = el('button', { type: 'button', class: 'dastyar__teaser', text: C.hint, onclick: open });
 		root.appendChild(teaser);
 		window.setTimeout(function () {
@@ -497,7 +517,16 @@
 		save();
 	}
 
-	document.body.appendChild(root);
+	if (INLINE) {
+		host.appendChild(root);
+		opened = true;
+		if (!msgs.childNodes.length) {
+			welcome();
+		}
+		scroll();
+	} else {
+		document.body.appendChild(root);
+	}
 	if (live) {
 		poll();
 	}

@@ -15,6 +15,8 @@ A chat assistant that answers visitors from your own site content and hands the 
 Dastyar reads your posts, pages, WooCommerce products, custom post types, Elementor pages and FAQ, and answers visitors from them. When a visitor wants a person, they leave a name and phone number and you reply live from the dashboard. AI answers are optional and work with any OpenAI-compatible API. The answers stay grounded in your content, and the key never reaches the browser.
 
 * Works with any theme, RTL ready, translatable (Persian included)
+* Show it on every page, or only where you place the `[dastyar]` shortcode (inline box) or `[dastyar mode="floating"]`
+* Hidden on cart, checkout and account pages; uses your theme's font
 * Reads WooCommerce prices, stock and attributes
 * Ready answers with keywords and placeholders
 * Live chat hand-off with e-mail and Telegram alerts
@@ -41,6 +43,9 @@ Yes. It answers from your ready answers and the most relevant sentence of your p
 
 = Will it show private content? =
 No. Only published, non-password-protected content of public post types is read. You can exclude IDs too.
+
+= How do I show it on one page only? =
+Untick "Show the chat button on all pages automatically" and put `[dastyar]` (a chat box in the page) or `[dastyar mode="floating"]` on that page.
 
 = Does it work with page caching? =
 Yes. Answers are fetched from the REST API and the page only contains a small config.

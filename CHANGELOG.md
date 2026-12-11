@@ -10,6 +10,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Answer pipeline: person request → ready answers → optional AI (any OpenAI-compatible API) → best sentence + links → person offer.
 - Live hand-off with inbox, e-mail and Telegram alerts, WhatsApp/Telegram/phone/contact fallbacks.
 - Encrypted secret storage (libsodium), env/constant support, rate limits, daily AI cap, honeypot.
+- `[dastyar]` shortcode (inline chat box, custom height, or floating button on one page) and an "every page" switch.
+- Hidden on cart, checkout and account pages (WooCommerce, EDD) by default.
 - *Extra fields* setting: read any custom field by name (also private theme fields such as `_price`), including repeater lists.
 - Persian (fa_IR) translation.
 

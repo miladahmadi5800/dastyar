@@ -43,13 +43,26 @@
 
 ![صندوق گفتگوها در پیشخوان وردپرس](docs/screenshot-admin.png)
 
-### ۴. سبک و سریع است
+### ۴. هر جا بخواهید نمایش داده می‌شود
+- با تیک «نمایش خودکار در همه صفحه‌ها»، دکمه چت به کد سایت اضافه می‌شود و در همه صفحه‌ها هست.
+- اگر تیک را بردارید، دستیار فقط جایی نمایش داده می‌شود که کد کوتاهش را گذاشته باشید:
+
+| کد کوتاه | نتیجه |
+|---|---|
+| `[dastyar]` | کادر چت داخل خود صفحه (مثلاً در صفحه تماس) |
+| `[dastyar height="480"]` | همان کادر با ارتفاع دلخواه |
+| `[dastyar mode="floating"]` | دکمه شناور چت، فقط در همان صفحه |
+
+- در صفحه‌های سبد خرید، تسویه حساب و حساب کاربری (ووکامرس و EDD) دکمه چت نمایش داده نمی‌شود تا مزاحم پرداخت نشود. این هم از تنظیمات قابل تغییر است.
+- ظاهر چت فونت قالب سایت شما را می‌گیرد؛ هیچ فونتی جداگانه بارگذاری نمی‌شود.
+
+### ۵. سبک و سریع است
 - بدون jQuery و بدون هیچ کتابخانه‌ای.
 - در سایت فقط یک اسکریپت کوچک (حدود ۵ کیلوبایت فشرده) و یک فایل CSS بارگذاری می‌شود.
 - با کش کامل صفحه سازگار است.
 - راست‌چین، قابل استفاده با کیبورد و کاملاً ترجمه‌شده به فارسی.
 
-### ۵. امن است
+### ۶. امن است
 - کلید API هیچ‌وقت به مرورگر نمی‌رسد. یا در `wp-config.php` قرار می‌گیرد یا رمزنگاری‌شده ذخیره می‌شود.
 - هر گفتگو با یک توکن مخفی محافظت می‌شود و کسی گفتگوی دیگران را نمی‌بیند.
 - برای هر IP محدودیت تعداد درخواست هست و هوش مصنوعی سقف روزانه دارد تا هزینه از کنترل خارج نشود.
@@ -112,6 +125,7 @@ AI is optional. Without it, Dastyar answers from ready answers and the most rele
 - **Knows your site.** It indexes every public post type: titles, content, excerpts, Elementor text, categories and tags, WooCommerce price, stock, SKU and attributes, optionally public custom fields, and any field you list by name under *Extra fields* (even private ones such as a theme's `_price`). The index updates when you save content, and a full rebuild runs in the background.
 - **Answers in this order:** wants a person → ready answers (FAQ with keywords) → AI with your content as context (optional) → best matching sentence plus links (with product prices) → offer a person.
 - **Live hand-off.** The visitor leaves a name and phone number, you get an e-mail (and optionally a Telegram alert), and you reply from **Dastyar → Conversations**. The reply appears in the visitor's widget. If nobody answers within *n* minutes, WhatsApp, Telegram, phone and contact-page links are shown.
+- **Shortcode or every page.** Show the floating button on all pages automatically, or only where you place `[dastyar]` (an inline chat box), `[dastyar height="480"]` or `[dastyar mode="floating"]`. It stays off cart, checkout and account pages, and uses your theme's font.
 - **Lean.** No jQuery and no libraries. One small deferred script and one stylesheet. Nothing is printed into the page except a small config object, so it works behind full-page caches.
 - **Secure by default.**
   - The API key never reaches the browser. It is read from an environment variable or `wp-config.php`, or stored encrypted (libsodium).

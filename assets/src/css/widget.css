@@ -247,7 +247,7 @@
 	.dastyar { bottom: 14px; }
 	.dastyar--right { right: 14px; }
 	.dastyar--left { left: 14px; }
-	.dastyar.is-open .dastyar__panel { position: fixed; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+	.dastyar:not(.dastyar--inline).is-open .dastyar__panel { position: fixed; inset: 0; width: 100%; height: 100%; border-radius: 0; }
 	.dastyar.is-open .dastyar__launcher { display: none; }
 	.dastyar__input { font-size: 16px; } /* no iOS zoom */
 }
@@ -255,4 +255,10 @@
 	.dastyar *,
 	.dastyar__panel { animation: none !important; transition: none !important; }
 }
+
+/* [dastyar] shortcode: the chat box inside the page */
+.dastyar-embed { margin: 1.5em 0; }
+.dastyar.dastyar--inline { position: relative; bottom: auto; left: auto; right: auto; z-index: auto; width: 100%; max-width: 720px; margin-inline: auto; }
+.dastyar.dastyar--inline .dastyar__panel { position: relative; bottom: auto; left: auto; right: auto; width: 100%; height: var(--dy-height, 560px); max-height: 85vh; border: 1px solid #e4e9f0; box-shadow: 0 6px 24px rgba(16, 30, 54, .08); animation: none; }
+
 @media print { .dastyar { display: none; } }

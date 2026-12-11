@@ -16,6 +16,7 @@ final class Frontend {
 
 	public function hooks(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_shortcode( 'dastyar', array( $this, 'shortcode' ) );
 	}
 
 	/**
@@ -35,16 +36,38 @@ final class Frontend {
 		return array( DASTYAR_URL . 'assets/src/' . $name, DASTYAR_VERSION );
 	}
 
-	private function visible(): bool {
-		if ( ! Settings::get( 'enabled' ) || is_admin() || is_feed() || is_embed() ) {
+	/**
+	 * Cart, checkout and account pages: the visitor is busy paying, so the floating button stays away.
+	 */
+	private static function is_shop_flow(): bool {
+		$flow = ( function_exists( 'is_cart' ) && is_cart() )
+			|| ( function_exists( 'is_checkout' ) && is_checkout() )
+			|| ( function_exists( 'is_account_page' ) && is_account_page() )
+			|| ( function_exists( 'edd_is_checkout' ) && edd_is_checkout() );
+		/**
+		 * Is this a cart / checkout / account page?
+		 *
+		 * @param bool $flow Detected value.
+		 */
+		return (bool) apply_filters( 'dastyar_is_shop_flow', $flow );
+	}
+
+	/**
+	 * May the floating button load automatically on this request?
+	 */
+	private function auto_visible(): bool {
+		if ( ! Settings::get( 'enabled' ) || ! Settings::get( 'auto_show' ) || is_admin() || is_feed() || is_embed() ) {
 			return false;
 		}
 		$excluded = array_filter( array_map( 'absint', explode( ',', (string) Settings::get( 'exclude_pages' ) ) ) );
 		if ( $excluded && is_singular() && in_array( get_queried_object_id(), $excluded, true ) ) {
 			return false;
 		}
+		if ( Settings::get( 'hide_shop_pages' ) && self::is_shop_flow() ) {
+			return false;
+		}
 		/**
-		 * Show the widget on this request?
+		 * Show the floating widget on this request?
 		 *
 		 * @param bool $show Default true.
 		 */
@@ -52,9 +75,26 @@ final class Frontend {
 	}
 
 	public function enqueue(): void {
-		if ( ! $this->visible() ) {
+		$post = get_post();
+		$has  = is_singular() && $post && has_shortcode( (string) $post->post_content, 'dastyar' );
+		if ( $has && Settings::get( 'enabled' ) ) {
+			self::load( false );
+		} elseif ( $this->auto_visible() ) {
+			self::load( true );
+		}
+	}
+
+	/**
+	 * Enqueue the widget once per request.
+	 *
+	 * @param bool $auto Mount the floating button on its own (no shortcode needed).
+	 */
+	public static function load( bool $auto ): void {
+		static $done = false;
+		if ( $done ) {
 			return;
 		}
+		$done = true;
 		[ $css, $css_ver ] = self::asset( 'css/widget.css' );
 		[ $js, $js_ver ]   = self::asset( 'js/widget.js' );
 
@@ -70,7 +110,37 @@ final class Frontend {
 				'strategy'  => 'defer',
 			)
 		);
-		wp_add_inline_script( 'dastyar', 'window.dastyarConfig=' . wp_json_encode( self::config() ) . ';', 'before' );
+		$config         = self::config();
+		$config['auto'] = $auto;
+		wp_add_inline_script( 'dastyar', 'window.dastyarConfig=' . wp_json_encode( $config ) . ';', 'before' );
+	}
+
+	/**
+	 * [dastyar] — a chat box inside the page.
+	 * [dastyar mode="floating"] — the floating button, on this page only.
+	 * [dastyar height="520"] — height of the inline box in pixels.
+	 *
+	 * @param array|string $atts Attributes.
+	 */
+	public function shortcode( $atts ): string {
+		if ( ! Settings::get( 'enabled' ) || is_feed() ) {
+			return '';
+		}
+		$atts = shortcode_atts(
+			array(
+				'mode'   => 'inline',
+				'height' => 560,
+			),
+			$atts,
+			'dastyar'
+		);
+		self::load( false );
+		$mode   = 'floating' === $atts['mode'] ? 'floating' : 'inline';
+		$height = min( 900, max( 360, absint( $atts['height'] ) ) );
+		if ( 'floating' === $mode ) {
+			return '<div class="dastyar-embed" data-mode="floating" hidden></div>';
+		}
+		return '<div class="dastyar-embed" data-mode="inline" style="--dy-height:' . (int) $height . 'px"></div>';
 	}
 
 	private static function css_vars(): string {

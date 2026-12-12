@@ -4,7 +4,7 @@ Tags: chatbot, live chat, ai, customer support, woocommerce
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,12 @@ Yes. Answers are fetched from the REST API and the page only contains a small co
 1. The assistant answering from site content and handing off to a person.
 
 == Changelog ==
+
+= 1.1.0 =
+* [dastyar] shortcode (inline box, custom height, floating on one page) and an "every page" switch.
+* Hidden on cart, checkout and account pages.
+* Extra fields: read any custom field by name, including private and list fields.
+* Cleaner widget flow and inbox fixes.
 
 = 1.0.0 =
 * First release.

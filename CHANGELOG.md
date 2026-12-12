@@ -2,6 +2,20 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] – 2026-12-12
+
+### Added
+- `[dastyar]` shortcode (inline chat box, custom height, or floating button on one page) and an "every page" switch.
+- Hidden on cart, checkout and account pages (WooCommerce, EDD) by default; filter `dastyar_is_shop_flow`.
+- *Extra fields* setting: read any custom field by name (also private theme fields such as `_price`), including repeater lists.
+
+### Changed
+- Suggested questions disappear after the first question.
+- Answers show the page facts that match the question (e.g. delivery time).
+
+### Fixed
+- Inbox: list bullets, thread scrolls to the latest message, localized unread counts.
+
 ## [1.0.0] – 2026-12-11
 
 ### Added
@@ -10,9 +24,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Answer pipeline: person request → ready answers → optional AI (any OpenAI-compatible API) → best sentence + links → person offer.
 - Live hand-off with inbox, e-mail and Telegram alerts, WhatsApp/Telegram/phone/contact fallbacks.
 - Encrypted secret storage (libsodium), env/constant support, rate limits, daily AI cap, honeypot.
-- `[dastyar]` shortcode (inline chat box, custom height, or floating button on one page) and an "every page" switch.
-- Hidden on cart, checkout and account pages (WooCommerce, EDD) by default.
-- *Extra fields* setting: read any custom field by name (also private theme fields such as `_price`), including repeater lists.
 - Persian (fa_IR) translation.
 
+[1.1.0]: https://github.com/miladahmadi5800/dastyar/releases/tag/v1.1.0
 [1.0.0]: https://github.com/miladahmadi5800/dastyar/releases/tag/v1.0.0

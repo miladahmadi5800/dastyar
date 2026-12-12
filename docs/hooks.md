@@ -48,7 +48,7 @@ The messages sent to the AI API (system prompt with context, recent history, que
 The config object printed for the widget. **Never add secrets.**
 
 ### `dastyar_show_widget`
-Return `false` to keep the automatic floating button off a request, e.g. `add_filter( 'dastyar_show_widget', fn() => ! is_front_page() );`. The `[dastyar]` shortcode is not affected.
+Return `false` to keep the automatic floating button off a request, e.g. `add_filter( 'dastyar_show_widget', fn() => ! is_front_page() );`. The `[dastyar]` and `[dastyar_button]` shortcodes are not affected.
 
 ### `dastyar_is_shop_flow`
 Whether the current page is a cart / checkout / account page (hidden when *Hide on cart, checkout and account pages* is on). Add your own payment pages here.

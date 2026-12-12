@@ -10,7 +10,7 @@
 		return;
 	}
 	// Where to show: a [dastyar] box in the page wins; otherwise the floating button
-	// (automatic, or asked for by [dastyar mode="floating"]).
+	// (automatic, or asked for by [dastyar_button]).
 	var host = null;
 	var floating = !!C.auto;
 	Array.prototype.forEach.call(document.querySelectorAll('.dastyar-embed'), function (e) {

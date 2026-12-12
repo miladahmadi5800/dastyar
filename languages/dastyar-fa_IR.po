@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Dastyar 1.1.0\n"
+"Project-Id-Version: Dastyar 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/miladahmadi5800/dastyar/issues\n"
-"POT-Creation-Date: 2026-12-12 05:42+0000\n"
+"POT-Creation-Date: 2026-12-12 05:49+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -95,96 +95,96 @@ msgstr "سلام, درود, وقت بخیر, روز بخیر, hi, hello"
 msgid "Hello! How can I help you today?"
 msgstr "سلام! چطور می‌توانم کمکتان کنم؟"
 
-#: includes/class-frontend.php:180
+#: includes/class-frontend.php:175
 msgid "Open chat"
 msgstr "باز کردن گفتگو"
 
-#: includes/class-frontend.php:181
+#: includes/class-frontend.php:176
 msgid "Close chat"
 msgstr "بستن گفتگو"
 
-#: includes/class-frontend.php:182
+#: includes/class-frontend.php:177
 msgid "Type your question…"
 msgstr "سؤالتان را بنویسید…"
 
-#: includes/class-frontend.php:183
+#: includes/class-frontend.php:178
 #: includes/admin/class-admin.php:78
 msgid "Send"
 msgstr "ارسال"
 
-#: includes/class-frontend.php:184
+#: includes/class-frontend.php:179
 msgid "Typing…"
 msgstr "در حال نوشتن…"
 
-#: includes/class-frontend.php:185
+#: includes/class-frontend.php:180
 msgid "Connection problem. Please try again."
 msgstr "مشکل در ارتباط. لطفاً دوباره تلاش کنید."
 
-#: includes/class-frontend.php:186
+#: includes/class-frontend.php:181
 msgid "Sure! Leave your name and phone number and a person will reply right here."
 msgstr "حتماً! نام و شماره‌تان را وارد کنید تا همین‌جا جوابتان را بدهیم."
 
-#: includes/class-frontend.php:187
+#: includes/class-frontend.php:182
 msgid "Your name"
 msgstr "نام شما"
 
-#: includes/class-frontend.php:188
+#: includes/class-frontend.php:183
 msgid "Phone number"
 msgstr "شماره تماس"
 
-#: includes/class-frontend.php:189
+#: includes/class-frontend.php:184
 msgid "Start chat"
 msgstr "شروع گفتگو"
 
-#: includes/class-frontend.php:190
+#: includes/class-frontend.php:185
 msgid "Back"
 msgstr "بازگشت"
 
-#: includes/class-frontend.php:191
+#: includes/class-frontend.php:186
 msgid "Your message was sent. Please stay on this page — the reply will appear here."
 msgstr "پیامتان ارسال شد. لطفاً در همین صفحه بمانید؛ پاسخ همین‌جا نمایش داده می‌شود."
 
-#: includes/class-frontend.php:192
+#: includes/class-frontend.php:187
 msgid "No one is available right now. We have your number and will contact you soon. You can also reach us here:"
 msgstr "الان کسی در دسترس نیست. شماره‌تان را داریم و به‌زودی تماس می‌گیریم. از این راه‌ها هم می‌توانید با ما در ارتباط باشید:"
 
-#: includes/class-frontend.php:193
+#: includes/class-frontend.php:188
 #: includes/class-rest.php:309
 msgid "This conversation has been closed."
 msgstr "این گفتگو بسته شده است."
 
-#: includes/class-frontend.php:194
+#: includes/class-frontend.php:189
 msgid "Support"
 msgstr "پشتیبان"
 
-#: includes/class-frontend.php:195
+#: includes/class-frontend.php:190
 msgid "Or contact us directly:"
 msgstr "یا مستقیم با ما در ارتباط باشید:"
 
-#: includes/class-frontend.php:196
+#: includes/class-frontend.php:191
 #: includes/admin/class-admin.php:89
 msgid "WhatsApp"
 msgstr "واتساپ"
 
-#: includes/class-frontend.php:197
+#: includes/class-frontend.php:192
 msgid "Telegram"
 msgstr "تلگرام"
 
-#: includes/class-frontend.php:198
+#: includes/class-frontend.php:193
 #: includes/admin/class-admin.php:90
 msgid "Call"
 msgstr "تماس تلفنی"
 
-#: includes/class-frontend.php:199
-#: includes/admin/class-admin.php:352
+#: includes/class-frontend.php:194
+#: includes/admin/class-admin.php:359
 msgid "Contact page"
 msgstr "صفحه تماس"
 
-#: includes/class-frontend.php:200
+#: includes/class-frontend.php:195
 msgid "Related pages:"
 msgstr "صفحه‌های مرتبط:"
 
-#: includes/class-frontend.php:201
+#: includes/class-frontend.php:196
 msgid "New conversation"
 msgstr "گفتگوی جدید"
 
@@ -383,7 +383,7 @@ msgid "Loaded from %s (recommended)."
 msgstr "از %s خوانده می‌شود (روش پیشنهادی)."
 
 #: includes/admin/class-admin.php:200
-#: includes/admin/class-admin.php:398
+#: includes/admin/class-admin.php:405
 msgid "Remove"
 msgstr "حذف"
 
@@ -453,295 +453,291 @@ msgid "Shortcode"
 msgstr "کد کوتاه"
 
 #: includes/admin/class-admin.php:242
-msgid "Show the assistant on any page, post or page-builder text block:"
-msgstr "برای نمایش دستیار در هر برگه، نوشته یا بلوک متنی صفحه‌ساز:"
+msgid "Copy a code into any page, post or page-builder text block:"
+msgstr "کد را در هر برگه، نوشته یا بلوک متنی صفحه‌ساز بگذارید:"
 
-#: includes/admin/class-admin.php:244
-msgid "a chat box inside the page"
-msgstr "کادر چت داخل خود صفحه"
+#: includes/admin/class-admin.php:247
+msgid "A chat box inside the page, e.g. on your contact page."
+msgstr "کادر چت داخل خود صفحه؛ مثلاً در صفحه تماس."
 
-#: includes/admin/class-admin.php:245
-msgid "the same box with a custom height (pixels)"
-msgstr "همان کادر با ارتفاع دلخواه (پیکسل)"
+#: includes/admin/class-admin.php:251
+msgid "The floating chat button, on this page only."
+msgstr "دکمه شناور چت، فقط در همین صفحه."
 
-#: includes/admin/class-admin.php:246
-msgid "the floating chat button, on this page only"
-msgstr "دکمه شناور چت، فقط در همین صفحه"
-
-#: includes/admin/class-admin.php:257
+#: includes/admin/class-admin.php:264
 msgid "Position"
 msgstr "جایگاه"
 
-#: includes/admin/class-admin.php:261
+#: includes/admin/class-admin.php:268
 msgid "Bottom right"
 msgstr "پایین سمت راست"
 
-#: includes/admin/class-admin.php:262
+#: includes/admin/class-admin.php:269
 msgid "Bottom left"
 msgstr "پایین سمت چپ"
 
-#: includes/admin/class-admin.php:266
+#: includes/admin/class-admin.php:273
 msgid "Main color"
 msgstr "رنگ اصلی"
 
-#: includes/admin/class-admin.php:267
+#: includes/admin/class-admin.php:274
 msgid "Accent color"
 msgstr "رنگ تأکیدی"
 
-#: includes/admin/class-admin.php:268
+#: includes/admin/class-admin.php:275
 msgid "Avatar"
 msgstr "تصویر پروفایل"
 
-#: includes/admin/class-admin.php:268
+#: includes/admin/class-admin.php:275
 msgid "Square image, at least 96×96 px. Leave empty for the default icon."
 msgstr "تصویر مربعی، حداقل ۹۶×۹۶ پیکسل. برای آیکون پیش‌فرض خالی بگذارید."
 
-#: includes/admin/class-admin.php:275
+#: includes/admin/class-admin.php:282
 msgid "What the assistant knows"
 msgstr "دستیار چه چیزهایی می‌داند"
 
-#: includes/admin/class-admin.php:279
+#: includes/admin/class-admin.php:286
 #, php-format
 msgid "%1$s pages and products have been read (%2$s text parts)."
 msgstr "%1$s صفحه و محصول خوانده شده است (%2$s بخش متنی)."
 
-#: includes/admin/class-admin.php:281
+#: includes/admin/class-admin.php:288
 msgid "Updating in the background…"
 msgstr "در حال به‌روزرسانی در پس‌زمینه…"
 
-#: includes/admin/class-admin.php:285
+#: includes/admin/class-admin.php:292
 msgid "Read all content again now"
 msgstr "همین حالا همه محتوا را دوباره بخوان"
 
-#: includes/admin/class-admin.php:287
+#: includes/admin/class-admin.php:294
 msgid "New and edited content is read automatically when you save it."
 msgstr "محتوای جدید و ویرایش‌شده هنگام ذخیره خودکار خوانده می‌شود."
 
-#: includes/admin/class-admin.php:291
+#: includes/admin/class-admin.php:298
 msgid "Content to read"
 msgstr "محتوایی که خوانده شود"
 
-#: includes/admin/class-admin.php:303
+#: includes/admin/class-admin.php:310
 msgid "Nothing selected = everything public (posts, pages, products, portfolios…)."
 msgstr "اگر چیزی انتخاب نشود، همه محتوای عمومی خوانده می‌شود (نوشته‌ها، برگه‌ها، محصولات، نمونه‌کارها و…)."
 
-#: includes/admin/class-admin.php:308
+#: includes/admin/class-admin.php:315
 msgid "Custom fields"
 msgstr "فیلدهای سفارشی"
 
-#: includes/admin/class-admin.php:308
+#: includes/admin/class-admin.php:315
 msgid "Only public fields (names not starting with “_”) with short text values are read."
 msgstr "فقط فیلدهای عمومی (نامی که با «_» شروع نشود) با مقدار متنی کوتاه خوانده می‌شوند."
 
-#: includes/admin/class-admin.php:308
+#: includes/admin/class-admin.php:315
 msgid "Also read custom fields"
 msgstr "فیلدهای سفارشی هم خوانده شوند"
 
-#: includes/admin/class-admin.php:309
+#: includes/admin/class-admin.php:316
 msgid "Extra fields"
 msgstr "فیلدهای اضافه"
 
-#: includes/admin/class-admin.php:309
+#: includes/admin/class-admin.php:316
 msgid "Fields your theme or plugins keep (even private ones starting with “_”). One per line: <code>meta_key | Label</code>, e.g. <code>_price | Price</code>. Use the label “Price” (in your site language) to show the value next to answers and links."
 msgstr "فیلدهایی که قالب یا افزونه‌های شما ذخیره می‌کنند (حتی فیلدهای خصوصی که با «_» شروع می‌شوند). هر فیلد در یک خط: <code>meta_key | عنوان</code>، مثلاً <code>_ma_price | قیمت</code>. اگر عنوان «قیمت» باشد، مقدار کنار پاسخ‌ها و لینک‌ها هم نمایش داده می‌شود."
 
-#: includes/admin/class-admin.php:310
+#: includes/admin/class-admin.php:317
 msgid "Never read these IDs"
 msgstr "این شناسه‌ها هرگز خوانده نشوند"
 
-#: includes/admin/class-admin.php:310
+#: includes/admin/class-admin.php:317
 msgid "Comma separated post / page IDs."
 msgstr "شناسه نوشته‌ها یا برگه‌ها، جدا شده با کاما."
 
-#: includes/admin/class-admin.php:311
+#: includes/admin/class-admin.php:318
 msgid "Business information"
 msgstr "اطلاعات کسب‌وکار"
 
-#: includes/admin/class-admin.php:311
+#: includes/admin/class-admin.php:318
 msgid "Address, opening hours, phone, delivery, guarantees… Used in answers and by the AI."
 msgstr "آدرس، ساعت کاری، تلفن، ارسال، گارانتی و… در پاسخ‌ها و توسط هوش مصنوعی استفاده می‌شود."
 
-#: includes/admin/class-admin.php:312
+#: includes/admin/class-admin.php:319
 msgid "Links per answer"
 msgstr "تعداد لینک در هر پاسخ"
 
-#: includes/admin/class-admin.php:316
+#: includes/admin/class-admin.php:323
 msgid "Try it"
 msgstr "امتحان کنید"
 
-#: includes/admin/class-admin.php:318
+#: includes/admin/class-admin.php:325
 msgid "Test question"
 msgstr "سؤال آزمایشی"
 
-#: includes/admin/class-admin.php:319
+#: includes/admin/class-admin.php:326
 msgid "Ask a question like a customer…"
 msgstr "مثل یک مشتری سؤال بپرسید…"
 
-#: includes/admin/class-admin.php:320
+#: includes/admin/class-admin.php:327
 msgid "Test"
 msgstr "آزمایش"
 
-#: includes/admin/class-admin.php:327
+#: includes/admin/class-admin.php:334
 msgid "Ready answers are used first when the question contains one of the keywords. Placeholders: <code>{site_name}</code> <code>{phone}</code> <code>{whatsapp}</code> <code>{contact_url}</code> <code>{business_info}</code>"
 msgstr "اگر سؤال یکی از کلیدواژه‌ها را داشته باشد، اول از پاسخ‌های آماده استفاده می‌شود. جایگزین‌ها: <code>{site_name}</code> <code>{phone}</code> <code>{whatsapp}</code> <code>{contact_url}</code> <code>{business_info}</code>"
 
-#: includes/admin/class-admin.php:338
+#: includes/admin/class-admin.php:345
 msgid "Add answer"
 msgstr "افزودن پاسخ"
 
-#: includes/admin/class-admin.php:344
+#: includes/admin/class-admin.php:351
 msgid "Live chat"
 msgstr "گفتگوی زنده"
 
-#: includes/admin/class-admin.php:344
+#: includes/admin/class-admin.php:351
 msgid "Visitors leave their name and phone and you answer them from the Conversations page."
 msgstr "بازدیدکننده نام و شماره‌اش را می‌گذارد و شما از صفحه «گفتگوها» جواب می‌دهید."
 
-#: includes/admin/class-admin.php:344
+#: includes/admin/class-admin.php:351
 msgid "Let visitors chat with you on the site"
 msgstr "بازدیدکننده بتواند در سایت با شما گفتگو کند"
 
-#: includes/admin/class-admin.php:345
+#: includes/admin/class-admin.php:352
 msgid "Button text"
 msgstr "متن دکمه"
 
-#: includes/admin/class-admin.php:346
+#: includes/admin/class-admin.php:353
 msgid "Phrases that mean “I want a person”"
 msgstr "عبارت‌هایی که یعنی «می‌خواهم با یک نفر صحبت کنم»"
 
-#: includes/admin/class-admin.php:346
+#: includes/admin/class-admin.php:353
 msgid "One per line."
 msgstr "هر مورد در یک خط."
 
-#: includes/admin/class-admin.php:347
+#: includes/admin/class-admin.php:354
 msgid "Wait before showing other ways (minutes)"
 msgstr "زمان انتظار پیش از نمایش راه‌های دیگر (دقیقه)"
 
-#: includes/admin/class-admin.php:348
+#: includes/admin/class-admin.php:355
 msgid "Notification e-mail"
 msgstr "ایمیل اطلاع‌رسانی"
 
-#: includes/admin/class-admin.php:348
+#: includes/admin/class-admin.php:355
 msgid "Empty = site admin e-mail."
 msgstr "خالی = ایمیل مدیر سایت."
 
-#: includes/admin/class-admin.php:349
+#: includes/admin/class-admin.php:356
 msgid "WhatsApp number"
 msgstr "شماره واتساپ"
 
-#: includes/admin/class-admin.php:349
+#: includes/admin/class-admin.php:356
 msgid "International format without +, e.g. 989121234567"
 msgstr "با کد کشور و بدون +، مثل 989121234567"
 
-#: includes/admin/class-admin.php:350
+#: includes/admin/class-admin.php:357
 msgid "Telegram username"
 msgstr "نام کاربری تلگرام"
 
-#: includes/admin/class-admin.php:351
+#: includes/admin/class-admin.php:358
 msgid "Phone"
 msgstr "تلفن"
 
-#: includes/admin/class-admin.php:353
+#: includes/admin/class-admin.php:360
 msgid "Telegram chat ID for alerts"
 msgstr "شناسه چت تلگرام برای اعلان"
 
-#: includes/admin/class-admin.php:353
+#: includes/admin/class-admin.php:360
 msgid "Optional. Your numeric chat ID; needs a bot token below."
 msgstr "اختیاری. شناسه عددی چت شما؛ به توکن ربات در فیلد پایین نیاز دارد."
 
-#: includes/admin/class-admin.php:354
+#: includes/admin/class-admin.php:361
 msgid "Telegram bot token"
 msgstr "توکن ربات تلگرام"
 
-#: includes/admin/class-admin.php:354
+#: includes/admin/class-admin.php:361
 msgid "Optional. From @BotFather."
 msgstr "اختیاری. از ‎@BotFather بگیرید."
 
-#: includes/admin/class-admin.php:360
+#: includes/admin/class-admin.php:367
 msgid "Without AI the assistant answers from your ready answers and the most relevant part of your pages. With AI it writes natural answers — but only from your site content. The key stays on your server and is never sent to the browser."
 msgstr "بدون هوش مصنوعی، دستیار از پاسخ‌های آماده و مرتبط‌ترین بخش صفحه‌های شما جواب می‌دهد. با هوش مصنوعی پاسخ‌ها طبیعی‌تر نوشته می‌شوند، اما فقط بر اساس محتوای سایت شما. کلید روی سرور می‌ماند و هرگز به مرورگر فرستاده نمی‌شود."
 
-#: includes/admin/class-admin.php:363
+#: includes/admin/class-admin.php:370
 msgid "AI answers"
 msgstr "پاسخ با هوش مصنوعی"
 
-#: includes/admin/class-admin.php:363
+#: includes/admin/class-admin.php:370
 msgid "Use AI to write answers"
 msgstr "نوشتن پاسخ‌ها با هوش مصنوعی"
 
-#: includes/admin/class-admin.php:364
+#: includes/admin/class-admin.php:371
 msgid "API key"
 msgstr "کلید API"
 
-#: includes/admin/class-admin.php:364
+#: includes/admin/class-admin.php:371
 msgid "Any OpenAI-compatible service."
 msgstr "هر سرویس سازگار با OpenAI."
 
-#: includes/admin/class-admin.php:365
+#: includes/admin/class-admin.php:372
 msgid "Endpoint"
 msgstr "آدرس سرویس"
 
-#: includes/admin/class-admin.php:365
+#: includes/admin/class-admin.php:372
 msgid "Chat-completions URL (HTTPS). OpenAI, OpenRouter, Groq, a self-hosted gateway…"
 msgstr "آدرس chat/completions (با HTTPS). مثل OpenAI، OpenRouter، Groq یا درگاه اختصاصی خودتان."
 
-#: includes/admin/class-admin.php:366
+#: includes/admin/class-admin.php:373
 msgid "Model"
 msgstr "مدل"
 
-#: includes/admin/class-admin.php:367
+#: includes/admin/class-admin.php:374
 msgid "Daily limit"
 msgstr "سقف روزانه"
 
-#: includes/admin/class-admin.php:367
+#: includes/admin/class-admin.php:374
 msgid "Maximum AI answers per day. Protects your bill. 0 = off."
 msgstr "حداکثر تعداد پاسخ هوش مصنوعی در روز، برای کنترل هزینه. صفر = خاموش."
 
-#: includes/admin/class-admin.php:368
+#: includes/admin/class-admin.php:375
 msgid "Extra instructions"
 msgstr "دستورالعمل‌های اضافه"
 
-#: includes/admin/class-admin.php:368
+#: includes/admin/class-admin.php:375
 msgid "Tone, things to always mention, things to never say…"
 msgstr "لحن، چیزهایی که همیشه گفته شود، چیزهایی که هرگز گفته نشود…"
 
-#: includes/admin/class-admin.php:376
+#: includes/admin/class-admin.php:383
 msgid "Shop pages"
 msgstr "صفحه‌های خرید"
 
-#: includes/admin/class-admin.php:376
+#: includes/admin/class-admin.php:383
 msgid "WooCommerce and Easy Digital Downloads pages where the visitor is paying."
 msgstr "صفحه‌هایی از ووکامرس و Easy Digital Downloads که مشتری در حال پرداخت است."
 
-#: includes/admin/class-admin.php:376
+#: includes/admin/class-admin.php:383
 msgid "Hide on cart, checkout and account pages"
 msgstr "در سبد خرید، تسویه حساب و حساب کاربری نمایش داده نشود"
 
-#: includes/admin/class-admin.php:377
+#: includes/admin/class-admin.php:384
 msgid "Hide on pages"
 msgstr "پنهان در این صفحه‌ها"
 
-#: includes/admin/class-admin.php:377
+#: includes/admin/class-admin.php:384
 msgid "Comma separated page IDs (e.g. checkout)."
 msgstr "شناسه برگه‌ها، جدا شده با کاما (مثلاً صفحه پرداخت)."
 
-#: includes/admin/class-admin.php:378
+#: includes/admin/class-admin.php:385
 msgid "On uninstall"
 msgstr "هنگام حذف افزونه"
 
-#: includes/admin/class-admin.php:378
+#: includes/admin/class-admin.php:385
 msgid "Keep settings and conversations when the plugin is deleted"
 msgstr "تنظیمات و گفتگوها پس از حذف افزونه باقی بمانند"
 
-#: includes/admin/class-admin.php:394
+#: includes/admin/class-admin.php:401
 msgid "Topic"
 msgstr "موضوع"
 
-#: includes/admin/class-admin.php:395
+#: includes/admin/class-admin.php:402
 msgid "Keywords (comma separated)"
 msgstr "کلیدواژه‌ها (جدا شده با کاما)"
 
-#: includes/admin/class-admin.php:397
+#: includes/admin/class-admin.php:404
 msgid "Answer"
 msgstr "پاسخ"
 

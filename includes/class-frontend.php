@@ -17,6 +17,7 @@ final class Frontend {
 	public function hooks(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_shortcode( 'dastyar', array( $this, 'shortcode' ) );
+		add_shortcode( 'dastyar_button', array( $this, 'shortcode_button' ) );
 	}
 
 	/**
@@ -76,7 +77,7 @@ final class Frontend {
 
 	public function enqueue(): void {
 		$post = get_post();
-		$has  = is_singular() && $post && has_shortcode( (string) $post->post_content, 'dastyar' );
+		$has  = is_singular() && $post && ( has_shortcode( (string) $post->post_content, 'dastyar' ) || has_shortcode( (string) $post->post_content, 'dastyar_button' ) );
 		if ( $has && Settings::get( 'enabled' ) ) {
 			self::load( false );
 		} elseif ( $this->auto_visible() ) {
@@ -116,31 +117,25 @@ final class Frontend {
 	}
 
 	/**
-	 * [dastyar] — a chat box inside the page.
-	 * [dastyar mode="floating"] — the floating button, on this page only.
-	 * [dastyar height="520"] — height of the inline box in pixels.
-	 *
-	 * @param array|string $atts Attributes.
+	 * [dastyar]        — a chat box inside the page.
+	 * [dastyar_button] — the floating chat button, on this page only.
 	 */
-	public function shortcode( $atts ): string {
+	public function shortcode(): string {
+		return $this->embed( 'inline' );
+	}
+
+	public function shortcode_button(): string {
+		return $this->embed( 'floating' );
+	}
+
+	private function embed( string $mode ): string {
 		if ( ! Settings::get( 'enabled' ) || is_feed() ) {
 			return '';
 		}
-		$atts = shortcode_atts(
-			array(
-				'mode'   => 'inline',
-				'height' => 560,
-			),
-			$atts,
-			'dastyar'
-		);
 		self::load( false );
-		$mode   = 'floating' === $atts['mode'] ? 'floating' : 'inline';
-		$height = min( 900, max( 360, absint( $atts['height'] ) ) );
-		if ( 'floating' === $mode ) {
-			return '<div class="dastyar-embed" data-mode="floating" hidden></div>';
-		}
-		return '<div class="dastyar-embed" data-mode="inline" style="--dy-height:' . (int) $height . 'px"></div>';
+		return 'floating' === $mode
+			? '<div class="dastyar-embed" data-mode="floating" hidden></div>'
+			: '<div class="dastyar-embed" data-mode="inline"></div>';
 	}
 
 	private static function css_vars(): string {

@@ -239,12 +239,19 @@ final class Admin {
 					</table>
 					<div class="dastyar-card">
 						<h2><?php esc_html_e( 'Shortcode', 'dastyar' ); ?></h2>
-						<p><?php esc_html_e( 'Show the assistant on any page, post or page-builder text block:', 'dastyar' ); ?></p>
-						<ul class="dastyar-codes">
-							<li><code>[dastyar]</code> <?php esc_html_e( 'a chat box inside the page', 'dastyar' ); ?></li>
-							<li><code>[dastyar height="480"]</code> <?php esc_html_e( 'the same box with a custom height (pixels)', 'dastyar' ); ?></li>
-							<li><code>[dastyar mode="floating"]</code> <?php esc_html_e( 'the floating chat button, on this page only', 'dastyar' ); ?></li>
-						</ul>
+						<p><?php esc_html_e( 'Copy a code into any page, post or page-builder text block:', 'dastyar' ); ?></p>
+						<table class="widefat striped dastyar-codes">
+							<tbody>
+								<tr>
+									<td><code>[dastyar]</code></td>
+									<td><?php esc_html_e( 'A chat box inside the page, e.g. on your contact page.', 'dastyar' ); ?></td>
+								</tr>
+								<tr>
+									<td><code>[dastyar_button]</code></td>
+									<td><?php esc_html_e( 'The floating chat button, on this page only.', 'dastyar' ); ?></td>
+								</tr>
+							</tbody>
+						</table>
 					</div>
 				</section>
 

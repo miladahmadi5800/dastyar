@@ -3,7 +3,7 @@
  * Plugin Name:       Dastyar – Smart Site Assistant
  * Plugin URI:        https://github.com/miladahmadi5800/dastyar
  * Description:       A chat assistant that answers visitors from your own site content (pages, posts, products, custom post types and your FAQ) and hands the conversation to you for a live reply when needed. Optional AI with any OpenAI-compatible API.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Milad Ahmadi
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DASTYAR_VERSION', '1.1.0' );
+define( 'DASTYAR_VERSION', '1.2.0' );
 define( 'DASTYAR_FILE', __FILE__ );
 define( 'DASTYAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DASTYAR_URL', plugin_dir_url( __FILE__ ) );

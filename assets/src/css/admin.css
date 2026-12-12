@@ -3,8 +3,9 @@
 .dastyar-wrap .dastyar-card h2 { margin-top: .5em; }
 .dastyar-badge { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #f0f0f1; font-size: 12px; }
 .dastyar-badge.is-ok { background: #e6f4ea; color: #146c2e; }
-.dastyar-codes li { margin: 0 0 6px; }
-.dastyar-codes code { direction: ltr; unicode-bidi: isolate; }
+.dastyar-codes { max-width: 640px; }
+.dastyar-codes td:first-child { width: 160px; }
+.dastyar-codes code { direction: ltr; unicode-bidi: isolate; user-select: all; }
 .dastyar-check { display: inline-block; margin: 0 0 6px; margin-inline-end: 18px; }
 #dastyar-progress { width: 100%; max-width: 420px; }
 .dastyar-test { display: flex; flex-wrap: wrap; gap: 8px; }

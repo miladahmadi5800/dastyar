@@ -2,6 +2,11 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] – 2026-12-12
+
+### Changed
+- Simpler shortcodes: `[dastyar]` shows a chat box inside the page, `[dastyar_button]` shows the floating button on that page only. The `height` and `mode` attributes were removed.
+
 ## [1.1.0] – 2026-12-12
 
 ### Added
@@ -26,5 +31,6 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Encrypted secret storage (libsodium), env/constant support, rate limits, daily AI cap, honeypot.
 - Persian (fa_IR) translation.
 
+[1.2.0]: https://github.com/miladahmadi5800/dastyar/releases/tag/v1.2.0
 [1.1.0]: https://github.com/miladahmadi5800/dastyar/releases/tag/v1.1.0
 [1.0.0]: https://github.com/miladahmadi5800/dastyar/releases/tag/v1.0.0

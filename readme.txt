@@ -4,7 +4,7 @@ Tags: chatbot, live chat, ai, customer support, woocommerce
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ A chat assistant that answers visitors from your own site content and hands the 
 Dastyar reads your posts, pages, WooCommerce products, custom post types, Elementor pages and FAQ, and answers visitors from them. When a visitor wants a person, they leave a name and phone number and you reply live from the dashboard. AI answers are optional and work with any OpenAI-compatible API. The answers stay grounded in your content, and the key never reaches the browser.
 
 * Works with any theme, RTL ready, translatable (Persian included)
-* Show it on every page, or only where you place the `[dastyar]` shortcode (inline box) or `[dastyar mode="floating"]`
+* Show it on every page, or only where you place `[dastyar]` (chat box in the page) or `[dastyar_button]` (floating button on that page)
 * Hidden on cart, checkout and account pages; uses your theme's font
 * Reads WooCommerce prices, stock and attributes
 * Ready answers with keywords and placeholders
@@ -45,7 +45,7 @@ Yes. It answers from your ready answers and the most relevant sentence of your p
 No. Only published, non-password-protected content of public post types is read. You can exclude IDs too.
 
 = How do I show it on one page only? =
-Untick "Show the chat button on all pages automatically" and put `[dastyar]` (a chat box in the page) or `[dastyar mode="floating"]` on that page.
+Untick "Show the chat button on all pages automatically" and put `[dastyar]` (a chat box in the page) or `[dastyar_button]` (the floating button) on that page.
 
 = Does it work with page caching? =
 Yes. Answers are fetched from the REST API and the page only contains a small config.
@@ -55,6 +55,9 @@ Yes. Answers are fetched from the REST API and the page only contains a small co
 1. The assistant answering from site content and handing off to a person.
 
 == Changelog ==
+
+= 1.2.0 =
+* Simpler shortcodes: [dastyar] for a chat box in the page, [dastyar_button] for the floating button on one page.
 
 = 1.1.0 =
 * [dastyar] shortcode (inline box, custom height, floating on one page) and an "every page" switch.

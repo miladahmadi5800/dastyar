@@ -50,8 +50,7 @@
 | کد کوتاه | نتیجه |
 |---|---|
 | `[dastyar]` | کادر چت داخل خود صفحه (مثلاً در صفحه تماس) |
-| `[dastyar height="480"]` | همان کادر با ارتفاع دلخواه |
-| `[dastyar mode="floating"]` | دکمه شناور چت، فقط در همان صفحه |
+| `[dastyar_button]` | دکمه شناور چت، فقط در همان صفحه |
 
 - در صفحه‌های سبد خرید، تسویه حساب و حساب کاربری (ووکامرس و EDD) دکمه چت نمایش داده نمی‌شود تا مزاحم پرداخت نشود. این هم از تنظیمات قابل تغییر است.
 - ظاهر چت فونت قالب سایت شما را می‌گیرد؛ هیچ فونتی جداگانه بارگذاری نمی‌شود.
@@ -125,7 +124,7 @@ AI is optional. Without it, Dastyar answers from ready answers and the most rele
 - **Knows your site.** It indexes every public post type: titles, content, excerpts, Elementor text, categories and tags, WooCommerce price, stock, SKU and attributes, optionally public custom fields, and any field you list by name under *Extra fields* (even private ones such as a theme's `_price`). The index updates when you save content, and a full rebuild runs in the background.
 - **Answers in this order:** wants a person → ready answers (FAQ with keywords) → AI with your content as context (optional) → best matching sentence plus links (with product prices) → offer a person.
 - **Live hand-off.** The visitor leaves a name and phone number, you get an e-mail (and optionally a Telegram alert), and you reply from **Dastyar → Conversations**. The reply appears in the visitor's widget. If nobody answers within *n* minutes, WhatsApp, Telegram, phone and contact-page links are shown.
-- **Shortcode or every page.** Show the floating button on all pages automatically, or only where you place `[dastyar]` (an inline chat box), `[dastyar height="480"]` or `[dastyar mode="floating"]`. It stays off cart, checkout and account pages, and uses your theme's font.
+- **Shortcode or every page.** Show the floating button on all pages automatically, or only where you place `[dastyar]` (a chat box inside the page) or `[dastyar_button]` (the floating button on that page). It stays off cart, checkout and account pages, and uses your theme's font.
 - **Lean.** No jQuery and no libraries. One small deferred script and one stylesheet. Nothing is printed into the page except a small config object, so it works behind full-page caches.
 - **Secure by default.**
   - The API key never reaches the browser. It is read from an environment variable or `wp-config.php`, or stored encrypted (libsodium).

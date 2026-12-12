@@ -39,6 +39,18 @@ add_filter( 'dastyar_placeholders', function ( $map ) {
 } );
 ```
 
+### `dastyar_catalog_words`
+Words that name a post type in questions such as "what services do you offer?". Default: the post type's plural and singular labels.
+
+```php
+add_filter( 'dastyar_catalog_words', function ( $words, $type ) {
+	if ( 'product' === $type ) {
+		$words[] = 'کالا';
+	}
+	return $words;
+}, 10, 2 );
+```
+
 ### `dastyar_ai_messages`
 The messages sent to the AI API (system prompt with context, recent history, question).
 

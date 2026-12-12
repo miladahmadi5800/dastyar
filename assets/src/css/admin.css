@@ -11,6 +11,18 @@
 .dastyar-test { display: flex; flex-wrap: wrap; gap: 8px; }
 .dastyar-answer { max-width: 640px; padding: 10px 14px; border-inline-start: 4px solid #2271b1; background: #f6f7f7; white-space: pre-line; }
 
+.dastyar-rows { display: grid; gap: 12px; max-width: 1000px; margin: 12px 0; }
+.dastyar-row { position: relative; padding: 12px 16px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
+.dastyar-op-row__main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dastyar-op-row__main label,
+.dastyar-ch { display: block; font-weight: 600; }
+.dastyar-op-row__main input,
+.dastyar-op-row__main select { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+.dastyar-op-row .dastyar-image { display: flex; gap: 4px; margin-top: 4px; }
+.dastyar-op-row .dastyar-image input { margin: 0; }
+.dastyar-op-row__channels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; margin: 12px 0 8px; padding-top: 12px; border-top: 1px dashed #dcdcde; }
+.dastyar-ch span { display: block; font-size: 12px; color: #50575e; }
+.dastyar-ch input { width: 100%; font-weight: 400; }
 .dastyar-faq { display: grid; gap: 12px; max-width: 900px; margin-top: 12px; }
 .dastyar-faq__row { padding: 12px 16px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
 .dastyar-faq__row p { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin: 0 0 8px; }
@@ -55,4 +67,8 @@
 	.dastyar-inbox__list { max-height: 260px; border-inline-end: 0; border-bottom: 1px solid #dcdcde; }
 	.dastyar-thread__messages { min-height: 320px; }
 	.dastyar-faq__row p { grid-template-columns: 1fr; }
+	.dastyar-op-row__main,
+	.dastyar-op-row__channels { grid-template-columns: 1fr 1fr; }
 }
+.dastyar-filter { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #dcdcde; background: #fff; }
+.dastyar-filter .button.is-active { border-color: #2271b1; background: #2271b1; color: #fff; }

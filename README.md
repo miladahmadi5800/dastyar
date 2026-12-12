@@ -28,15 +28,21 @@
 ### ۲. به ترتیب درست جواب می‌دهد
 1. اگر مشتری بخواهد با یک نفر صحبت کند، مستقیم به شما وصل می‌شود.
 2. اگر سؤال یکی از کلیدواژه‌های «پاسخ‌های آماده» را داشته باشد، همان پاسخ را می‌دهد.
-3. اگر هوش مصنوعی روشن باشد، فقط از روی محتوای سایت جواب می‌نویسد.
-4. در غیر این صورت، مرتبط‌ترین جمله سایت را همراه لینک صفحه و قیمت نشان می‌دهد.
-5. اگر جوابی پیدا نکند، پیشنهاد گفتگو با پشتیبان را می‌دهد.
+3. اگر بپرسد «چه خدماتی دارید؟» یا «چه محصولاتی دارید؟»، فهرست خدمات یا محصولات را با لینک و قیمت نشان می‌دهد.
+4. اگر هوش مصنوعی روشن باشد، فقط از روی محتوای سایت جواب می‌نویسد.
+5. در غیر این صورت، مرتبط‌ترین جمله سایت را همراه لینک صفحه و قیمت نشان می‌دهد.
+6. اگر جوابی پیدا نکند، پیشنهاد گفتگو با پشتیبان را می‌دهد.
 
-### ۳. مشتری را به خود شما وصل می‌کند
+سؤال‌های پیشنهادی و دکمه «گفتگو با پشتیبان» در تمام طول گفتگو بالای کادر نوشتن در دسترس‌اند.
+
+### ۳. مشتری را به خود شما و همکارانتان وصل می‌کند
+- **چند اپراتور:** برای هر نفر نام، سمت، عکس و پیام‌رسان‌های خودش را تعریف می‌کنید و می‌توانید او را به یک حساب وردپرس وصل کنید. مشتری نام و عکس کسی را که جوابش را می‌دهد می‌بیند.
+- **همه پیام‌رسان‌ها:** واتساپ، تلگرام، بله، ایتا، روبیکا، اینستاگرام، تلفن و ایمیل؛ هم برای هر اپراتور، هم برای خود کسب‌وکار.
 - مشتری نام و شماره تماسش را وارد می‌کند.
 - برای شما ایمیل می‌آید. اگر توکن ربات تلگرام بدهید، پیام تلگرام هم می‌آید.
 - از منوی **دستیار ← گفتگوها** جواب می‌دهید و پاسخ همان لحظه در چت مشتری نمایش داده می‌شود.
-- اگر تا چند دقیقه کسی جواب ندهد، لینک واتساپ، تلگرام، تماس تلفنی و صفحه تماس به مشتری نشان داده می‌شود.
+- اگر تا چند دقیقه کسی جواب ندهد (یا گفتگوی زنده خاموش باشد)، کارت اپراتورها با دکمه پیام‌رسان‌هایشان به مشتری نشان داده می‌شود.
+- **صندوق گفتگوها در پیشخوان:** فیلتر همه / باز / بسته، صدای اعلان و شمارنده روی عنوان صفحه برای پیام تازه، و لینک «گفتگوها» با شمارنده در نوار بالای وردپرس.
 - گفتگو با رفتن به صفحه دیگر سایت از دست نمی‌رود.
 
 ![مراحل گفتگو در موبایل](docs/screenshot-mobile.png)
@@ -123,6 +129,7 @@ AI is optional. Without it, Dastyar answers from ready answers and the most rele
 - **Works on any site and any theme.** Install, activate, done. The widget is RTL-aware and fully translatable (Persian included).
 - **Knows your site.** It indexes every public post type: titles, content, excerpts, Elementor text, categories and tags, WooCommerce price, stock, SKU and attributes, optionally public custom fields, and any field you list by name under *Extra fields* (even private ones such as a theme's `_price`). The index updates when you save content, and a full rebuild runs in the background.
 - **Answers in this order:** wants a person → ready answers (FAQ with keywords) → AI with your content as context (optional) → best matching sentence plus links (with product prices) → offer a person.
+- **Several operators.** Name, role, photo, a linked WordPress account and their own messengers (WhatsApp, Telegram, Bale, Eitaa, Rubika, Instagram, phone, e-mail). Visitors see who replies.
 - **Live hand-off.** The visitor leaves a name and phone number, you get an e-mail (and optionally a Telegram alert), and you reply from **Dastyar → Conversations**. The reply appears in the visitor's widget. If nobody answers within *n* minutes, WhatsApp, Telegram, phone and contact-page links are shown.
 - **Shortcode or every page.** Show the floating button on all pages automatically, or only where you place `[dastyar]` (a chat box inside the page) or `[dastyar_button]` (the floating button on that page). It stays off cart, checkout and account pages, and uses your theme's font.
 - **Lean.** No jQuery and no libraries. One small deferred script and one stylesheet. Nothing is printed into the page except a small config object, so it works behind full-page caches.

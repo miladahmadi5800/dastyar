@@ -7,6 +7,7 @@
 
 namespace Dastyar\Admin;
 
+use Dastyar\Channels;
 use Dastyar\Conversations;
 use Dastyar\Frontend;
 use Dastyar\Indexer;
@@ -26,6 +27,25 @@ final class Admin {
 		add_action( 'admin_init', array( $this, 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( DASTYAR_FILE ), array( $this, 'action_links' ) );
+	}
+
+	/**
+	 * "Conversations (n)" in the admin bar, on the site and in the dashboard, for people who answer chats.
+	 *
+	 * @param \WP_Admin_Bar $bar Admin bar.
+	 */
+	public static function admin_bar( $bar ): void {
+		if ( ! is_user_logged_in() || ! current_user_can( Rest::capability() ) ) {
+			return;
+		}
+		$n = Conversations::unread_total();
+		$bar->add_node(
+			array(
+				'id'    => 'dastyar',
+				'title' => '<span class="ab-icon dashicons dashicons-format-chat" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'Conversations', 'dastyar' ) . ( $n ? ' <span class="awaiting-mod count-' . $n . '"><span class="pending-count">' . esc_html( number_format_i18n( $n ) ) . '</span></span>' : '' ) . '</span>',
+				'href'  => admin_url( 'admin.php?page=' . self::INBOX ),
+			)
+		);
 	}
 
 	public function register(): void {
@@ -73,6 +93,7 @@ final class Admin {
 			$common['open'] = isset( $_GET['chat'] ) ? absint( $_GET['chat'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$common['i18n'] = array(
 				'empty'     => __( 'No conversations yet.', 'dastyar' ),
+				'all'       => __( 'All', 'dastyar' ),
 				'pick'      => __( 'Choose a conversation.', 'dastyar' ),
 				'reply'     => __( 'Write your reply…', 'dastyar' ),
 				'send'      => __( 'Send', 'dastyar' ),
@@ -138,7 +159,7 @@ final class Admin {
 			'appearance' => __( 'Appearance', 'dastyar' ),
 			'knowledge'  => __( 'Knowledge', 'dastyar' ),
 			'faq'        => __( 'Ready answers', 'dastyar' ),
-			'handoff'    => __( 'Talk to a person', 'dastyar' ),
+			'handoff'    => __( 'Support team', 'dastyar' ),
 			'ai'         => __( 'AI (optional)', 'dastyar' ),
 			'advanced'   => __( 'Advanced', 'dastyar' ),
 		);
@@ -272,6 +293,7 @@ final class Admin {
 						);
 						self::field( 'color', 'color_primary', __( 'Main color', 'dastyar' ) );
 						self::field( 'color', 'color_accent', __( 'Accent color', 'dastyar' ) );
+						self::field( 'color', 'color_button', __( 'Chat button color', 'dastyar' ), __( 'Pick a color that stands out on your site. The icon turns black or white automatically for contrast.', 'dastyar' ) );
 						self::field( 'image', 'avatar', __( 'Avatar', 'dastyar' ), __( 'Square image, at least 96×96 px. Leave empty for the default icon.', 'dastyar' ) );
 						?>
 					</table>
@@ -333,7 +355,7 @@ final class Admin {
 				<section class="dastyar-panel" id="dastyar-panel-faq" role="tabpanel" aria-labelledby="dastyar-tab-faq" hidden>
 					<p class="description"><?php echo wp_kses( __( 'Ready answers are used first when the question contains one of the keywords. Placeholders: <code>{site_name}</code> <code>{phone}</code> <code>{whatsapp}</code> <code>{contact_url}</code> <code>{business_info}</code>', 'dastyar' ), array( 'code' => array() ) ); ?></p>
 					<input type="hidden" name="<?php echo esc_attr( self::name( 'faq_present' ) ); ?>" value="1">
-					<div id="dastyar-faq" class="dastyar-faq">
+					<div id="dastyar-faq" class="dastyar-faq dastyar-rows" data-dastyar-rows="faq">
 						<?php
 						$faq = Settings::faq();
 						foreach ( $faq as $i => $row ) {
@@ -342,10 +364,23 @@ final class Admin {
 						?>
 					</div>
 					<template id="dastyar-faq-tpl"><?php self::faq_row( '__i__', array( 'q' => '', 'keys' => '', 'a' => '' ) ); ?></template>
-					<p><button type="button" class="button" id="dastyar-faq-add"><?php esc_html_e( 'Add answer', 'dastyar' ); ?></button></p>
+					<p><button type="button" class="button" data-dastyar-add="faq"><?php esc_html_e( 'Add answer', 'dastyar' ); ?></button></p>
 				</section>
 
 				<section class="dastyar-panel" id="dastyar-panel-handoff" role="tabpanel" aria-labelledby="dastyar-tab-handoff" hidden>
+					<h2><?php esc_html_e( 'Operators', 'dastyar' ); ?></h2>
+					<p class="description"><?php esc_html_e( 'The people who answer visitors. Link an operator to a WordPress account so their name and photo appear on the replies they send from Conversations, and they get the e-mail alerts. Their messengers are offered to the visitor when no one answers in time, or when live chat is off.', 'dastyar' ); ?></p>
+					<div class="dastyar-rows" data-dastyar-rows="operators">
+						<?php
+						foreach ( Settings::operators() as $i => $op ) {
+							self::operator_row( (string) $i, $op );
+						}
+						?>
+					</div>
+					<template id="dastyar-operators-tpl"><?php self::operator_row( '__i__', array() ); ?></template>
+					<p><button type="button" class="button" data-dastyar-add="operators"><?php esc_html_e( 'Add operator', 'dastyar' ); ?></button></p>
+
+					<h2><?php esc_html_e( 'Live chat', 'dastyar' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<?php
 						self::field( 'checkbox', 'live', __( 'Live chat', 'dastyar' ), __( 'Visitors leave their name and phone and you answer them from the Conversations page.', 'dastyar' ), array( 'text' => __( 'Let visitors chat with you on the site', 'dastyar' ) ) );
@@ -353,13 +388,16 @@ final class Admin {
 						self::field( 'textarea', 'human_phrases', __( 'Phrases that mean “I want a person”', 'dastyar' ), __( 'One per line.', 'dastyar' ), array( 'rows' => 4 ) );
 						self::field( 'number', 'wait_minutes', __( 'Wait before showing other ways (minutes)', 'dastyar' ), '', array( 'min' => 1, 'max' => 60 ) );
 						self::field( 'email', 'notify_email', __( 'Notification e-mail', 'dastyar' ), __( 'Empty = site admin e-mail.', 'dastyar' ), array( 'dir' => 'ltr' ) );
-						self::field( 'text', 'whatsapp', __( 'WhatsApp number', 'dastyar' ), __( 'International format without +, e.g. 989121234567', 'dastyar' ), array( 'dir' => 'ltr' ) );
-						self::field( 'text', 'telegram', __( 'Telegram username', 'dastyar' ), '', array( 'dir' => 'ltr' ) );
-						self::field( 'text', 'phone', __( 'Phone', 'dastyar' ), '', array( 'dir' => 'ltr' ) );
-						self::field( 'url', 'contact_url', __( 'Contact page', 'dastyar' ), '', array( 'dir' => 'ltr' ) );
 						self::field( 'text', 'telegram_chat_id', __( 'Telegram chat ID for alerts', 'dastyar' ), __( 'Optional. Your numeric chat ID; needs a bot token below.', 'dastyar' ), array( 'dir' => 'ltr' ) );
 						self::secret( 'telegram', __( 'Telegram bot token', 'dastyar' ), __( 'Optional. From @BotFather.', 'dastyar' ) );
 						?>
+					</table>
+
+					<h2><?php esc_html_e( 'Business messengers', 'dastyar' ); ?></h2>
+					<p class="description"><?php esc_html_e( 'Shown next to (or instead of) the operators. Leave empty what you don\'t use.', 'dastyar' ); ?></p>
+					<table class="form-table" role="presentation">
+						<?php self::channel_fields( Settings::OPTION . '[channels]', Settings::channels() ); ?>
+						<?php self::field( 'url', 'contact_url', __( 'Contact page', 'dastyar' ), '', array( 'dir' => 'ltr' ) ); ?>
 					</table>
 				</section>
 
@@ -393,10 +431,52 @@ final class Admin {
 		<?php
 	}
 
+	private static function channel_fields( string $base, array $values, bool $compact = false ): void {
+		foreach ( Channels::labels() as $key => $label ) {
+			$id    = 'dastyar-' . md5( $base ) . '-' . $key;
+			$input = '<input type="text" class="regular-text" dir="ltr" id="' . esc_attr( $id ) . '" name="' . esc_attr( $base . '[' . $key . ']' ) . '" value="' . esc_attr( (string) ( $values[ $key ] ?? '' ) ) . '" placeholder="' . esc_attr( Channels::hint( $key ) ) . '">';
+			if ( $compact ) {
+				echo '<label class="dastyar-ch"><span>' . esc_html( $label ) . '</span>' . $input . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $input escaped above.
+			} else {
+				echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label></th><td>' . $input . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		}
+	}
+
+	private static function operator_row( string $i, array $op ): void {
+		$base  = Settings::OPTION . '[operators][' . $i . ']';
+		$users = get_users(
+			array(
+				'capability' => \Dastyar\Rest::capability(),
+				'fields'     => array( 'ID', 'display_name' ),
+				'number'     => 200,
+			)
+		);
+		?>
+		<div class="dastyar-row dastyar-op-row">
+			<div class="dastyar-op-row__main">
+				<label><?php esc_html_e( 'Name', 'dastyar' ); ?><input type="text" name="<?php echo esc_attr( $base . '[name]' ); ?>" value="<?php echo esc_attr( $op['name'] ?? '' ); ?>"></label>
+				<label><?php esc_html_e( 'Role', 'dastyar' ); ?><input type="text" name="<?php echo esc_attr( $base . '[title]' ); ?>" value="<?php echo esc_attr( $op['title'] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'e.g. Sales', 'dastyar' ); ?>"></label>
+				<label><?php esc_html_e( 'Photo', 'dastyar' ); ?><span class="dastyar-image"><input type="url" dir="ltr" name="<?php echo esc_attr( $base . '[photo]' ); ?>" value="<?php echo esc_attr( $op['photo'] ?? '' ); ?>"><button type="button" class="button" data-dastyar-media><?php esc_html_e( 'Choose image', 'dastyar' ); ?></button></span></label>
+				<label><?php esc_html_e( 'WordPress account', 'dastyar' ); ?>
+					<select name="<?php echo esc_attr( $base . '[user_id]' ); ?>">
+						<option value="0"><?php esc_html_e( '— None —', 'dastyar' ); ?></option>
+						<?php foreach ( $users as $u ) : ?>
+							<option value="<?php echo (int) $u->ID; ?>" <?php selected( (int) ( $op['user_id'] ?? 0 ), (int) $u->ID ); ?>><?php echo esc_html( $u->display_name ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
+			</div>
+			<div class="dastyar-op-row__channels"><?php self::channel_fields( $base . '[channels]', (array) ( $op['channels'] ?? array() ), true ); ?></div>
+			<button type="button" class="button-link button-link-delete" data-dastyar-remove><?php esc_html_e( 'Remove', 'dastyar' ); ?></button>
+		</div>
+		<?php
+	}
+
 	private static function faq_row( string $i, array $row ): void {
 		$base = Settings::OPTION . '[faq][' . $i . ']';
 		?>
-		<div class="dastyar-faq__row">
+		<div class="dastyar-row dastyar-faq__row">
 			<p>
 				<label><?php esc_html_e( 'Topic', 'dastyar' ); ?><input type="text" name="<?php echo esc_attr( $base . '[q]' ); ?>" value="<?php echo esc_attr( $row['q'] ); ?>"></label>
 				<label><?php esc_html_e( 'Keywords (comma separated)', 'dastyar' ); ?><input type="text" name="<?php echo esc_attr( $base . '[keys]' ); ?>" value="<?php echo esc_attr( $row['keys'] ); ?>"></label>

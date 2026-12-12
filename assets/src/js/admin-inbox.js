@@ -15,6 +15,48 @@
 	var lastId = 0;
 	var timer = null;
 	var who = { user: T.visitor, bot: T.bot, agent: T.you, system: '' };
+	var filter = 'all';
+	var rowsCache = [];
+	var lastUnread = -1;
+	var baseTitle = document.title;
+
+	/* Filter: all / open / closed. */
+	var bar = el('div', 'dastyar-filter');
+	[['all', T.all], ['open', T.open], ['closed', T.closed]].forEach(function (f) {
+		var b = el('button', 'button' + (f[0] === filter ? ' is-active' : ''), f[1]);
+		b.type = 'button';
+		b.setAttribute('aria-pressed', f[0] === filter ? 'true' : 'false');
+		b.addEventListener('click', function () {
+			filter = f[0];
+			Array.prototype.forEach.call(bar.children, function (x) {
+				x.classList.toggle('is-active', x === b);
+				x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+			});
+			renderList(rowsCache);
+		});
+		bar.appendChild(b);
+	});
+	listEl.parentNode.insertBefore(bar, listEl);
+
+	/* A short beep and a counter in the tab title when a visitor writes. */
+	function alertNew(total) {
+		document.title = (total ? '(' + total.toLocaleString(document.documentElement.lang || undefined) + ') ' : '') + baseTitle;
+		if (lastUnread >= 0 && total > lastUnread) {
+			try {
+				var ctx = new (window.AudioContext || window.webkitAudioContext)();
+				var o = ctx.createOscillator();
+				var g = ctx.createGain();
+				o.frequency.value = 880;
+				g.gain.setValueAtTime(0.15, ctx.currentTime);
+				g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+				o.connect(g);
+				g.connect(ctx.destination);
+				o.start();
+				o.stop(ctx.currentTime + 0.4);
+			} catch (e) { /* audio may be blocked until the page is clicked */ }
+		}
+		lastUnread = total;
+	}
 
 	function api(path, method, body) {
 		return fetch(A.api + path, {
@@ -53,6 +95,13 @@
 	}
 
 	function renderList(rows) {
+		rowsCache = rows;
+		alertNew(rows.reduce(function (n, r) {
+			return n + (r.unread ? 1 : 0);
+		}, 0));
+		rows = rows.filter(function (r) {
+			return filter === 'all' || r.status === filter;
+		});
 		listEl.textContent = '';
 		if (!rows.length) {
 			listEl.appendChild(el('li', 'dastyar-empty', T.empty));
@@ -86,8 +135,9 @@
 		messages.forEach(function (m) {
 			lastId = Math.max(lastId, m.id);
 			var d = el('div', 'dastyar-m dastyar-m--' + m.from);
-			if (who[m.from]) {
-				d.appendChild(el('span', 'dastyar-m__who', who[m.from]));
+			var label = m.from === 'agent' && m.agent && m.agent.name && !m.mine ? m.agent.name : who[m.from];
+			if (label) {
+				d.appendChild(el('span', 'dastyar-m__who', label));
 			}
 			d.appendChild(el('div', 'dastyar-m__text', m.text));
 			d.appendChild(el('time', 'dastyar-m__time', time(m.time)));

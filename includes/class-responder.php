@@ -28,6 +28,11 @@ final class Responder {
 			return self::out( 'answer', self::fill( $faq['a'] ) );
 		}
 
+		$list = self::catalog( $message );
+		if ( $list ) {
+			return $list;
+		}
+
 		$hits = Search::content( $message, 5 );
 
 		if ( Ai_Client::available() ) {
@@ -74,6 +79,62 @@ final class Responder {
 		}
 
 		return self::out( 'nomatch', __( "I couldn't find an exact answer to that. Would you like to talk to a person?", 'dastyar' ) );
+	}
+
+	/**
+	 * "What services do you offer?" / "Which products do you have?": list the items of the post type
+	 * the visitor named (by its label), unless the question also names one item.
+	 */
+	private static function catalog( string $message ): ?array {
+		global $wpdb;
+		$nq     = ' ' . Text::normalize( $message ) . ' ';
+		$tokens = Text::tokens( $message );
+		foreach ( Settings::post_types() as $type ) {
+			if ( 'page' === $type ) {
+				continue;
+			}
+			$obj = get_post_type_object( $type );
+			if ( ! $obj ) {
+				continue;
+			}
+			$words = array_unique( array_filter( array( Text::normalize( $obj->labels->name ), Text::normalize( $obj->labels->singular_name ) ) ) );
+			/**
+			 * Words that name a post type in questions (e.g. "services", "products").
+			 *
+			 * @param string[] $words Normalized words.
+			 * @param string   $type  Post type.
+			 */
+			$words = (array) apply_filters( 'dastyar_catalog_words', $words, $type );
+			$named = '';
+			foreach ( $words as $w ) {
+				if ( mb_strlen( $w ) >= 3 && str_contains( $nq, $w ) ) {
+					$named = $w;
+					break;
+				}
+			}
+			if ( '' === $named ) {
+				continue;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT post_id, title, url, meta FROM %i WHERE post_type = %s AND chunk = 0 ORDER BY post_id ASC LIMIT 12', Schema::table( 'index' ), $type ), ARRAY_A );
+			if ( ! $rows ) {
+				continue;
+			}
+			// The question names one item ("price of the SEO service"): let the normal search answer it.
+			$rest = array_filter( $tokens, static fn( $t ) => ! str_contains( $named, $t ) && ! str_contains( $t, $named ) );
+			foreach ( $rows as $r ) {
+				$title = Text::normalize( $r['title'] );
+				foreach ( $rest as $t ) {
+					if ( str_contains( $title, $t ) ) {
+						return null;
+					}
+				}
+			}
+			$links = self::links( array_slice( $rows, 0, 8 ), 8 );
+			/* translators: %s: post type name, e.g. "Services". */
+			return self::out( 'answer', sprintf( __( 'Here are our %s:', 'dastyar' ), $obj->labels->name ), $links );
+		}
+		return null;
 	}
 
 	public static function wants_human( string $message ): bool {
@@ -179,8 +240,8 @@ final class Responder {
 		$map = array(
 			'{site_name}'     => wp_strip_all_tags( get_bloginfo( 'name' ) ),
 			'{site_url}'      => home_url( '/' ),
-			'{phone}'         => (string) Settings::get( 'phone' ),
-			'{whatsapp}'      => Settings::get( 'whatsapp' ) ? 'https://wa.me/' . Settings::get( 'whatsapp' ) : '',
+			'{phone}'         => (string) ( Settings::channels()['phone'] ?? '' ),
+			'{whatsapp}'      => ! empty( Settings::channels()['whatsapp'] ) ? 'https://wa.me/' . Settings::channels()['whatsapp'] : '',
 			'{contact_url}'   => (string) Settings::get( 'contact_url' ),
 			'{business_info}' => (string) Settings::get( 'business_info' ),
 		);
@@ -196,9 +257,9 @@ final class Responder {
 	/**
 	 * @return array<int,array{title:string,url:string,note:string}>
 	 */
-	private static function links( array $hits ): array {
+	private static function links( array $hits, int $max = 0 ): array {
 		$out = array();
-		foreach ( array_slice( $hits, 0, (int) Settings::get( 'max_links' ) ) as $h ) {
+		foreach ( array_slice( $hits, 0, $max ? $max : (int) Settings::get( 'max_links' ) ) as $h ) {
 			$note = '';
 			foreach ( self::product_lines( (string) $h['meta'] ) as $line ) {
 				if ( str_starts_with( $line, __( 'Price', 'dastyar' ) ) ) {

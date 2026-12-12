@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Schema {
 
-	public const VERSION = '1';
+	public const VERSION = '2';
 
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -66,6 +66,7 @@ final class Schema {
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				chat_id bigint(20) unsigned NOT NULL,
 				sender varchar(10) NOT NULL,
+				agent_id bigint(20) unsigned NOT NULL DEFAULT 0,
 				body text NOT NULL,
 				created datetime NOT NULL,
 				PRIMARY KEY  (id),

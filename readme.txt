@@ -4,7 +4,7 @@ Tags: chatbot, live chat, ai, customer support, woocommerce
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,8 +19,8 @@ Dastyar reads your posts, pages, WooCommerce products, custom post types, Elemen
 * Hidden on cart, checkout and account pages; uses your theme's font
 * Reads WooCommerce prices, stock and attributes
 * Ready answers with keywords and placeholders
-* Live chat hand-off with e-mail and Telegram alerts
-* WhatsApp, Telegram, phone and contact-page fallbacks
+* Live chat hand-off with several operators, e-mail and Telegram alerts
+* WhatsApp, Telegram, Bale, Eitaa, Rubika, Instagram, phone and e-mail for each operator
 * No jQuery, one small deferred script, page-cache friendly
 * Encrypted secrets, rate limits, daily AI cap, clean uninstall
 
@@ -55,6 +55,12 @@ Yes. Answers are fetched from the REST API and the page only contains a small co
 1. The assistant answering from site content and handing off to a person.
 
 == Changelog ==
+
+= 1.3.0 =
+* Operators with their own messengers (WhatsApp, Telegram, Bale, Eitaa, Rubika, Instagram, phone, e-mail).
+* Lists your services or products when visitors ask for them.
+* Inbox filters, sound alerts and an admin-bar counter; operator names on replies.
+* Suggested questions always available; more visible chat button.
 
 = 1.2.0 =
 * Simpler shortcodes: [dastyar] for a chat box in the page, [dastyar_button] for the floating button on one page.

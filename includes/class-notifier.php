@@ -40,7 +40,15 @@ final class Notifier {
 			? sprintf( __( "%1\$s wants to talk to you.\n\nReply here: %2\$s", 'dastyar' ), $who, $link )
 			/* translators: 1: visitor, 2: message, 3: link. */
 			: sprintf( __( "%1\$s is waiting for your reply:\n\n%2\$s\n\nReply here: %3\$s", 'dastyar' ), $who, $text, $link );
-		wp_mail( $email, $subject, $body );
+		// Operators linked to a WordPress account get the notice too.
+		$to = array( $email );
+		foreach ( Settings::operators() as $op ) {
+			$user = ! empty( $op['user_id'] ) ? get_userdata( (int) $op['user_id'] ) : false;
+			if ( $user && $user->user_email ) {
+				$to[] = $user->user_email;
+			}
+		}
+		wp_mail( array_values( array_unique( $to ) ), $subject, $body );
 
 		$token = Secrets::get( 'telegram' );
 		$to    = (string) Settings::get( 'telegram_chat_id' );

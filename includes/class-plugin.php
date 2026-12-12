@@ -33,6 +33,7 @@ final class Plugin {
 		( new Rest() )->hooks();
 		( new Frontend() )->hooks();
 
+		add_action( 'admin_bar_menu', array( Admin\Admin::class, 'admin_bar' ), 80 );
 		if ( is_admin() ) {
 			( new Admin\Admin() )->hooks();
 		}

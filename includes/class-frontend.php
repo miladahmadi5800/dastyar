@@ -138,24 +138,84 @@ final class Frontend {
 			: '<div class="dastyar-embed" data-mode="inline"></div>';
 	}
 
+	/**
+	 * Black or white, whichever reads better on a background color.
+	 */
+	public static function text_on( string $hex ): string {
+		$hex = ltrim( $hex, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		$lum = array_map(
+			static function ( $c ) {
+				$c = hexdec( $c ) / 255;
+				return $c <= 0.03928 ? $c / 12.92 : ( ( $c + 0.055 ) / 1.055 ) ** 2.4;
+			},
+			str_split( $hex, 2 )
+		);
+		$l = 0.2126 * $lum[0] + 0.7152 * $lum[1] + 0.0722 * $lum[2];
+		return $l > 0.4 ? '#14213d' : '#ffffff';
+	}
+
 	private static function css_vars(): string {
-		$p = sanitize_hex_color( (string) Settings::get( 'color_primary' ) );
-		$a = sanitize_hex_color( (string) Settings::get( 'color_accent' ) );
-		return '.dastyar{' . ( $p ? '--dy-primary:' . $p . ';' : '' ) . ( $a ? '--dy-accent:' . $a . ';' : '' ) . '}';
+		$p   = sanitize_hex_color( (string) Settings::get( 'color_primary' ) );
+		$a   = sanitize_hex_color( (string) Settings::get( 'color_accent' ) );
+		$b   = sanitize_hex_color( (string) Settings::get( 'color_button' ) );
+		$b   = $b ? $b : ( $a ? $a : '#FFC107' );
+		$css = ( $p ? '--dy-primary:' . $p . ';' : '' ) . ( $a ? '--dy-accent:' . $a . ';' : '' );
+		$css .= '--dy-button:' . $b . ';--dy-button-text:' . self::text_on( $b ) . ';';
+		return '.dastyar{' . $css . '}';
+	}
+
+	/**
+	 * Name and photo shown to the visitor for a reply from a WordPress user.
+	 *
+	 * @return array{name:string,photo:string}
+	 */
+	public static function agent_profile( int $user_id ): array {
+		$op   = Settings::operator_for_user( $user_id );
+		$user = $user_id ? get_userdata( $user_id ) : false;
+		$name = $op ? $op['name'] : ( $user ? $user->display_name : '' );
+		$pic  = $op && $op['photo'] ? $op['photo'] : ( $user ? (string) get_avatar_url( $user_id, array( 'size' => 64 ) ) : '' );
+		return array(
+			'name'  => (string) $name,
+			'photo' => (string) $pic,
+		);
+	}
+
+	/**
+	 * Ways to reach a person: operators with their messengers, or the business's own channels.
+	 */
+	private static function people(): array {
+		$ops = array();
+		foreach ( Settings::operators() as $op ) {
+			$links = Channels::links( $op['channels'] ?? array() );
+			if ( $links ) {
+				$ops[] = array(
+					'name'  => $op['name'],
+					'title' => $op['title'] ?? '',
+					'photo' => $op['photo'] ?? '',
+					'links' => $links,
+				);
+			}
+		}
+		$links = Channels::links( Settings::channels() );
+		if ( Settings::get( 'contact_url' ) ) {
+			$links[] = array(
+				'key'   => 'page',
+				'label' => __( 'Contact page', 'dastyar' ),
+				'url'   => esc_url_raw( (string) Settings::get( 'contact_url' ) ),
+			);
+		}
+		return array(
+			'operators' => $ops,
+			'channels'  => $links,
+		);
 	}
 
 	public static function config(): array {
 		$s       = Settings::all();
-		$wa      = preg_replace( '/\D/', '', (string) $s['whatsapp'] );
-		$tg      = ltrim( (string) $s['telegram'], '@' );
-		$contact = array_filter(
-			array(
-				'whatsapp' => $wa ? 'https://wa.me/' . $wa : '',
-				'telegram' => $tg ? 'https://t.me/' . rawurlencode( $tg ) : '',
-				'phone'    => $s['phone'] ? 'tel:' . preg_replace( '/[^0-9+]/', '', Settings::en_digits( (string) $s['phone'] ) ) : '',
-				'page'     => $s['contact_url'] ? esc_url_raw( (string) $s['contact_url'] ) : '',
-			)
-		);
+		$people = self::people();
 
 		$config = array(
 			'api'      => esc_url_raw( rest_url( Rest::NS . '/' ) ),
@@ -170,7 +230,8 @@ final class Frontend {
 			'human'    => (string) $s['human_label'],
 			'live'     => (bool) $s['live'],
 			'wait'     => max( 1, (int) $s['wait_minutes'] ),
-			'contact'  => $contact,
+			'operators' => $people['operators'],
+			'channels'  => $people['channels'],
 			'i18n'     => array(
 				'open'        => __( 'Open chat', 'dastyar' ),
 				'close'       => __( 'Close chat', 'dastyar' ),
@@ -188,10 +249,8 @@ final class Frontend {
 				'closed'      => __( 'This conversation has been closed.', 'dastyar' ),
 				'agent'       => __( 'Support', 'dastyar' ),
 				'otherWays'   => __( 'Or contact us directly:', 'dastyar' ),
-				'whatsapp'    => __( 'WhatsApp', 'dastyar' ),
-				'telegram'    => __( 'Telegram', 'dastyar' ),
-				'phoneLink'   => __( 'Call', 'dastyar' ),
-				'page'        => __( 'Contact page', 'dastyar' ),
+				'team'        => __( 'Message one of our team directly:', 'dastyar' ),
+				'suggest'     => __( 'Suggested questions', 'dastyar' ),
 				'more'        => __( 'Related pages:', 'dastyar' ),
 				'newChat'     => __( 'New conversation', 'dastyar' ),
 			),

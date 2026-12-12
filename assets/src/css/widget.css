@@ -2,6 +2,8 @@
 .dastyar {
 	--dy-primary: #0e3a6e;
 	--dy-accent: #ffc107;
+	--dy-button: #ffc107;
+	--dy-button-text: #14213d;
 	--dy-bg: #fff;
 	--dy-soft: #f2f5f9;
 	--dy-text: #1b2430;
@@ -34,13 +36,19 @@
 	width: 60px;
 	height: 60px;
 	margin-inline-start: auto;
-	border: 0;
+	border: 3px solid #fff;
 	border-radius: 50%;
-	background: var(--dy-primary);
-	color: #fff;
-	box-shadow: var(--dy-shadow);
+	background: var(--dy-button);
+	color: var(--dy-button-text);
+	box-shadow: 0 6px 22px rgba(0, 0, 0, .28), 0 0 0 1px rgba(0, 0, 0, .06);
 	cursor: pointer;
 	transition: transform .2s ease;
+	animation: dastyar-pulse 2.4s ease-out 1.5s 2;
+}
+@keyframes dastyar-pulse {
+	0% { box-shadow: 0 6px 22px rgba(0, 0, 0, .28), 0 0 0 0 var(--dy-button); }
+	70% { box-shadow: 0 6px 22px rgba(0, 0, 0, .28), 0 0 0 16px transparent; }
+	100% { box-shadow: 0 6px 22px rgba(0, 0, 0, .28), 0 0 0 0 transparent; }
 }
 .dastyar--left .dastyar__launcher { margin-inline: 0 auto; }
 .dastyar__launcher:hover { transform: scale(1.06); }
@@ -130,6 +138,8 @@
 .dastyar__close:hover { background: rgba(255, 255, 255, .15); }
 
 .dastyar__messages {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(16, 30, 54, .25) transparent;
 	flex: 1;
 	display: flex;
 	flex-direction: column;
@@ -153,7 +163,8 @@
 .dastyar__msg--user a { color: #fff; }
 .dastyar__msg--agent { border-inline-start: 3px solid var(--dy-accent); }
 .dastyar__msg--system { align-self: center; max-width: 100%; background: transparent; box-shadow: none; color: var(--dy-muted); font-size: 13px; text-align: center; }
-.dastyar__who { display: block; font-size: 12px; font-weight: 700; color: var(--dy-primary); }
+.dastyar__who { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--dy-primary); }
+.dastyar__who img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 .dastyar__text a { color: var(--dy-primary); text-decoration: underline; }
 
 .dastyar__links { margin: 8px 0 0; padding: 8px 0 0; list-style: none; border-top: 1px solid #e4e9f0; }
@@ -211,10 +222,37 @@
 .dastyar__err { margin: 0; color: #c62828; font-size: 13px; }
 .dastyar__err:empty { display: none; }
 .dastyar__contact p { margin: 0; color: var(--dy-muted); font-size: 13.5px; }
-.dastyar__cbtn { display: block; background: var(--dy-soft); color: var(--dy-primary); }
-.dastyar__cbtn--whatsapp { background: #e8f8ee; color: #0b7a3b; }
-.dastyar__cbtn--telegram { background: #e7f3fc; color: #0f6aa8; }
+.dastyar__channels { display: flex; flex-wrap: wrap; gap: 6px; }
+.dastyar__cbtn { display: inline-block; padding: 6px 12px; font-size: 13px; background: var(--dy-soft); color: var(--dy-primary); }
+.dastyar__cbtn--whatsapp { background: #e6f7ec; color: #0b7a3b; }
+.dastyar__cbtn--telegram { background: #e5f2fb; color: #0f6aa8; }
+.dastyar__cbtn--bale { background: #e3f6f1; color: #0a7d64; }
+.dastyar__cbtn--eitaa { background: #fdf0e3; color: #a65408; }
+.dastyar__cbtn--rubika { background: #f4e8fb; color: #7a2aa8; }
+.dastyar__cbtn--instagram { background: #fce8f1; color: #b0215f; }
+.dastyar__op { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid #eef1f5; }
+.dastyar__op:first-of-type { border-top: 0; }
+.dastyar__op-photo { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.dastyar__op-photo--letter { display: grid; place-items: center; background: var(--dy-primary); color: #fff; font-weight: 700; }
+.dastyar__op-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dastyar__op-title { color: var(--dy-muted); font-size: 12.5px; }
 
+.dastyar__quick {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	max-height: 104px;
+	padding: 8px 12px 0;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	background: var(--dy-bg);
+	border-top: 1px solid #e4e9f0;
+}
+.dastyar__quick::-webkit-scrollbar { display: none; }
+.dastyar__quick[hidden] { display: none; }
+.dastyar__quick .dastyar__chip { flex: none; white-space: nowrap; padding: 4px 10px; font-size: 12.5px; line-height: 1.6; }
+.dastyar__quick .dastyar__chip--human { border-color: var(--dy-primary); background: var(--dy-primary); color: #fff; }
+.dastyar__quick + .dastyar__form { border-top: 0; }
 .dastyar__form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid #e4e9f0; background: var(--dy-bg); }
 .dastyar__input {
 	flex: 1;

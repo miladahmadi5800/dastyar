@@ -214,13 +214,24 @@ final class Rest {
 	}
 
 	private static function public_messages( array $rows ): array {
+		$people = array();
 		return array_map(
-			static fn( $r ) => array(
-				'id'   => (int) $r['id'],
-				'from' => $r['sender'],
-				'text' => $r['body'],
-				'time' => mysql2date( 'c', $r['created'] . ' UTC', false ),
-			),
+			static function ( $r ) use ( &$people ) {
+				$m   = array(
+					'id'   => (int) $r['id'],
+					'from' => $r['sender'],
+					'text' => $r['body'],
+					'time' => mysql2date( 'c', $r['created'] . ' UTC', false ),
+				);
+				$uid = (int) ( $r['agent_id'] ?? 0 );
+				if ( 'agent' === $r['sender'] && $uid ) {
+					if ( ! isset( $people[ $uid ] ) ) {
+						$people[ $uid ] = Frontend::agent_profile( $uid );
+					}
+					$m['agent'] = $people[ $uid ];
+				}
+				return $m;
+			},
 			$rows
 		);
 	}
@@ -364,6 +375,11 @@ final class Rest {
 			return new WP_Error( 'dastyar_not_found', __( 'Conversation not found.', 'dastyar' ), array( 'status' => 404 ) );
 		}
 		Conversations::mark_read( $id );
+		$rows     = Conversations::messages( $id, absint( $req['after'] ) );
+		$messages = self::public_messages( $rows );
+		foreach ( $rows as $k => $r ) {
+			$messages[ $k ]['mine'] = 'agent' === $r['sender'] && (int) $r['agent_id'] === get_current_user_id();
+		}
 		return rest_ensure_response(
 			array(
 				'id'       => $id,
@@ -372,7 +388,7 @@ final class Rest {
 				'page'     => $chat['page'],
 				'status'   => $chat['status'],
 				'created'  => mysql2date( 'c', $chat['created'] . ' UTC', false ),
-				'messages' => self::public_messages( Conversations::messages( $id, absint( $req['after'] ) ) ),
+				'messages' => $messages,
 			)
 		);
 	}
@@ -386,7 +402,7 @@ final class Rest {
 		if ( '' === $text ) {
 			return new WP_Error( 'dastyar_empty', __( 'Please type a message.', 'dastyar' ), array( 'status' => 400 ) );
 		}
-		return rest_ensure_response( array( 'id' => Conversations::add( $id, 'agent', $text ) ) );
+		return rest_ensure_response( array( 'id' => Conversations::add( $id, 'agent', $text, get_current_user_id() ) ) );
 	}
 
 	public function admin_close( WP_REST_Request $req ) {

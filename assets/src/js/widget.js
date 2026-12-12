@@ -113,6 +113,22 @@
 	var sendBtn = el('button', { type: 'submit', class: 'dastyar__send', 'aria-label': T.send });
 	sendBtn.innerHTML = ICON_SEND;
 	var form = el('form', { class: 'dastyar__form' }, [input, sendBtn]);
+	var quick = el('div', { class: 'dastyar__quick', role: 'group', 'aria-label': T.suggest });
+	function fillQuick() {
+		quick.textContent = '';
+		if (live) {
+			quick.hidden = true;
+			return;
+		}
+		quick.hidden = false;
+		(C.quick || []).forEach(function (q) {
+			quick.appendChild(el('button', { type: 'button', class: 'dastyar__chip', text: q, onclick: function () { ask(q); } }));
+		});
+		if (C.human) {
+			quick.appendChild(el('button', { type: 'button', class: 'dastyar__chip dastyar__chip--human', text: C.human, onclick: function () { handoff(); } }));
+		}
+		quick.hidden = !quick.childNodes.length;
+	}
 
 	var panel = el('div', INLINE ? { id: 'dastyar-panel', class: 'dastyar__panel', role: 'region', 'aria-labelledby': 'dastyar-title' } : { id: 'dastyar-panel', class: 'dastyar__panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'dastyar-title', hidden: '' }, [
 		el('div', { class: 'dastyar__head' }, [
@@ -124,6 +140,7 @@
 			INLINE ? null : closeBtn
 		]),
 		msgs,
+		quick,
 		form
 	]);
 
@@ -137,10 +154,15 @@
 		msgs.scrollTop = msgs.scrollHeight;
 	}
 
-	function bubble(from, text, links, keep) {
+	function bubble(from, text, links, keep, agent) {
 		var b = el('div', { class: 'dastyar__msg dastyar__msg--' + from });
 		if (from === 'agent') {
-			b.appendChild(el('span', { class: 'dastyar__who', text: T.agent }));
+			var who = el('span', { class: 'dastyar__who' });
+			if (agent && agent.photo) {
+				who.appendChild(el('img', { src: agent.photo, alt: '', width: '22', height: '22', loading: 'lazy' }));
+			}
+			who.appendChild(document.createTextNode(agent && agent.name ? agent.name : T.agent));
+			b.appendChild(who);
 		}
 		var body = el('div', { class: 'dastyar__text' });
 		body.appendChild(rich(text));
@@ -157,7 +179,7 @@
 		}
 		msgs.appendChild(b);
 		if (keep !== false) {
-			log.push({ from: from, text: text, links: links || [] });
+			log.push({ from: from, text: text, links: links || [], agent: agent || null });
 			save();
 		}
 		scroll();
@@ -192,17 +214,45 @@
 		w.classList.add('dastyar__chips--human');
 	}
 
+	function linkButtons(links) {
+		var row = el('div', { class: 'dastyar__channels' });
+		links.forEach(function (l) {
+			row.appendChild(el('a', {
+				href: l.url,
+				class: 'dastyar__cbtn dastyar__cbtn--' + l.key,
+				target: /^(tel|mailto):/.test(l.url) ? '_self' : '_blank',
+				rel: 'noopener',
+				text: l.label
+			}));
+		});
+		return row;
+	}
+
+	/* Ways to reach a person: each operator with their messengers, then the business's own channels. */
 	function contactLinks(intro) {
-		var c = C.contact || {};
-		var names = { whatsapp: T.whatsapp, telegram: T.telegram, phone: T.phoneLink, page: T.page };
-		var keys = Object.keys(c);
-		if (!keys.length) {
+		var ops = C.operators || [];
+		var chans = C.channels || [];
+		if (!ops.length && !chans.length) {
 			return;
 		}
-		var box = el('div', { class: 'dastyar__contact' }, [el('p', { text: intro })]);
-		keys.forEach(function (k) {
-			box.appendChild(el('a', { href: c[k], class: 'dastyar__cbtn dastyar__cbtn--' + k, target: k === 'phone' ? '_self' : '_blank', rel: 'noopener', text: names[k] }));
+		var box = el('div', { class: 'dastyar__contact' }, [el('p', { text: ops.length ? T.team : intro })]);
+		ops.forEach(function (o) {
+			var pic = o.photo ? el('img', { class: 'dastyar__op-photo', src: o.photo, alt: '', width: '40', height: '40', loading: 'lazy' }) : el('span', { class: 'dastyar__op-photo dastyar__op-photo--letter', 'aria-hidden': 'true', text: o.name.charAt(0) });
+			box.appendChild(el('div', { class: 'dastyar__op' }, [
+				pic,
+				el('div', { class: 'dastyar__op-body' }, [
+					el('strong', { text: o.name }),
+					o.title ? el('span', { class: 'dastyar__op-title', text: o.title }) : null,
+					linkButtons(o.links)
+				])
+			]));
 		});
+		if (chans.length) {
+			if (ops.length) {
+				box.appendChild(el('p', { text: T.otherWays }));
+			}
+			box.appendChild(linkButtons(chans));
+		}
 		msgs.appendChild(box);
 		scroll();
 	}
@@ -252,7 +302,6 @@
 			return;
 		}
 		busy = true;
-		// Suggested questions only make sense before the first question.
 		Array.prototype.forEach.call(msgs.querySelectorAll('.dastyar__chips'), function (c) {
 			c.remove();
 		});
@@ -317,6 +366,7 @@
 				}
 			}).then(function (r) {
 				live = { id: r.id, token: r.token, lastId: r.lastId || 0, since: Date.now(), warned: false };
+				fillQuick();
 				f.remove();
 				bubble('system', T.connected);
 				save();
@@ -344,6 +394,7 @@
 	function ended() {
 		stopPoll();
 		live = null;
+		fillQuick();
 		save();
 		chips([T.newChat], function () {
 			reset();
@@ -357,6 +408,7 @@
 		history = [];
 		msgs.textContent = '';
 		save();
+		fillQuick();
 		welcome();
 	}
 
@@ -381,7 +433,7 @@
 				(r.messages || []).forEach(function (m) {
 					live.lastId = Math.max(live.lastId, m.id);
 					if (m.from === 'agent') {
-						bubble('agent', m.text);
+						bubble('agent', m.text, null, true, m.agent);
 						if (!opened) {
 							dot.hidden = false;
 						}
@@ -411,9 +463,6 @@
 	/* ---------- open / close ---------- */
 	function welcome() {
 		bubble('bot', C.welcome, null, false);
-		if (C.quick && C.quick.length) {
-			chips(C.quick, ask);
-		}
 	}
 
 	function open() {
@@ -497,13 +546,15 @@
 	if (state) {
 		live = state.live || null;
 		(state.log || []).forEach(function (m) {
-			bubble(m.from, m.text, m.links, false);
+			bubble(m.from, m.text, m.links, false, m.agent);
 			log.push(m);
 			if (m.from === 'user' || m.from === 'bot') {
 				history.push({ from: m.from, text: m.text });
 			}
 		});
 	}
+
+	fillQuick();
 
 	var teaser = null;
 	if (!INLINE && C.hint && !(state && state.seen)) {

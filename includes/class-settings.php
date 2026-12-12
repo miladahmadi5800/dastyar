@@ -45,6 +45,7 @@ final class Settings {
 			'position'         => 'right',
 			'color_primary'    => '#0E3A6E',
 			'color_accent'     => '#FFC107',
+			'color_button'     => '#FFC107',
 			'avatar'           => '',
 			// Knowledge.
 			'post_types'       => array(),
@@ -58,9 +59,8 @@ final class Settings {
 			'human_phrases'    => __( "talk to a person\nhuman\noperator\nagent\nsupport\ncall me", 'dastyar' ),
 			'live'             => true,
 			'wait_minutes'     => 3,
-			'whatsapp'         => '',
-			'telegram'         => '',
-			'phone'            => '',
+			'channels'         => array(),
+			'operators'        => array(),
 			'contact_url'      => '',
 			'notify_email'     => '',
 			'telegram_chat_id' => '',
@@ -94,6 +94,40 @@ final class Settings {
 
 	public static function flush(): void {
 		self::$cache = null;
+	}
+
+	/**
+	 * The business's own messengers (channel key => value). Reads the 1.x single fields too.
+	 */
+	public static function channels(): array {
+		$all      = self::all();
+		$channels = is_array( $all['channels'] ) ? $all['channels'] : array();
+		foreach ( array( 'whatsapp', 'telegram', 'phone' ) as $legacy ) {
+			if ( empty( $channels[ $legacy ] ) && ! empty( $all[ $legacy ] ) ) {
+				$channels[ $legacy ] = $all[ $legacy ];
+			}
+		}
+		return array_filter( $channels );
+	}
+
+	/**
+	 * Support people: [ [ name, title, photo, user_id, channels => [ key => value ] ], … ].
+	 */
+	public static function operators(): array {
+		$ops = self::get( 'operators' );
+		return is_array( $ops ) ? array_values( array_filter( $ops, static fn( $o ) => is_array( $o ) && '' !== ( $o['name'] ?? '' ) ) ) : array();
+	}
+
+	/**
+	 * The operator profile of a WordPress user, if one is linked.
+	 */
+	public static function operator_for_user( int $user_id ): ?array {
+		foreach ( self::operators() as $op ) {
+			if ( $user_id && (int) ( $op['user_id'] ?? 0 ) === $user_id ) {
+				return $op;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -144,6 +178,17 @@ final class Settings {
 		);
 	}
 
+	private static function sanitize_channels( $values ): array {
+		$out = array();
+		foreach ( Channels::keys() as $key ) {
+			$v = Channels::sanitize( $key, is_array( $values ) ? ( $values[ $key ] ?? '' ) : '' );
+			if ( '' !== $v ) {
+				$out[ $key ] = $v;
+			}
+		}
+		return $out;
+	}
+
 	/**
 	 * Sanitize the main option (register_setting callback).
 	 *
@@ -176,9 +221,26 @@ final class Settings {
 		$out['max_links']     = min( 6, max( 0, absint( $in['max_links'] ?? 3 ) ) );
 		$out['wait_minutes']  = min( 60, max( 1, absint( $in['wait_minutes'] ?? 3 ) ) );
 		$out['ai_daily_cap']  = min( 100000, max( 0, absint( $in['ai_daily_cap'] ?? 300 ) ) );
-		$out['whatsapp']      = preg_replace( '/\D/', '', self::en_digits( (string) ( $in['whatsapp'] ?? '' ) ) );
-		$out['phone']         = preg_replace( '/[^\d+]/', '', self::en_digits( (string) ( $in['phone'] ?? '' ) ) );
-		$out['telegram']      = preg_replace( '/[^A-Za-z0-9_]/', '', ltrim( (string) ( $in['telegram'] ?? '' ), '@' ) );
+		$out['color_button']  = sanitize_hex_color( $in['color_button'] ?? '' ) ? sanitize_hex_color( $in['color_button'] ) : $d['color_button'];
+		$out['channels']      = self::sanitize_channels( $in['channels'] ?? array() );
+
+		$out['operators'] = array();
+		foreach ( (array) ( $in['operators'] ?? array() ) as $k => $row ) {
+			if ( '__i__' === (string) $k || ! is_array( $row ) || '' === trim( (string) ( $row['name'] ?? '' ) ) ) {
+				continue;
+			}
+			$user                = absint( $row['user_id'] ?? 0 );
+			$out['operators'][] = array(
+				'name'     => sanitize_text_field( $row['name'] ),
+				'title'    => sanitize_text_field( $row['title'] ?? '' ),
+				'photo'    => esc_url_raw( $row['photo'] ?? '' ),
+				'user_id'  => $user && get_userdata( $user ) ? $user : 0,
+				'channels' => self::sanitize_channels( $row['channels'] ?? array() ),
+			);
+			if ( count( $out['operators'] ) >= 20 ) {
+				break;
+			}
+		}
 		$out['exclude_ids']   = implode( ',', array_filter( array_map( 'absint', explode( ',', (string) ( $in['exclude_ids'] ?? '' ) ) ) ) );
 		$out['exclude_pages'] = implode( ',', array_filter( array_map( 'absint', explode( ',', (string) ( $in['exclude_pages'] ?? '' ) ) ) ) );
 

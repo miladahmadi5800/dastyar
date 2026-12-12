@@ -65,24 +65,25 @@ final class Conversations {
 		return $row ? $row : null;
 	}
 
-	private static function insert_message( int $chat_id, string $sender, string $body ): int {
+	private static function insert_message( int $chat_id, string $sender, string $body, int $agent_id = 0 ): int {
 		global $wpdb;
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			Schema::table( 'messages' ),
 			array(
 				'chat_id' => $chat_id,
-				'sender'  => in_array( $sender, self::SENDERS, true ) ? $sender : 'system',
-				'body'    => mb_substr( $body, 0, 2000 ),
-				'created' => current_time( 'mysql', true ),
+				'sender'   => in_array( $sender, self::SENDERS, true ) ? $sender : 'system',
+				'agent_id' => $agent_id,
+				'body'     => mb_substr( $body, 0, 2000 ),
+				'created'  => current_time( 'mysql', true ),
 			),
-			array( '%d', '%s', '%s', '%s' )
+			array( '%d', '%s', '%d', '%s', '%s' )
 		);
 		return (int) $wpdb->insert_id;
 	}
 
-	public static function add( int $chat_id, string $sender, string $body ): int {
+	public static function add( int $chat_id, string $sender, string $body, int $agent_id = 0 ): int {
 		global $wpdb;
-		$id = self::insert_message( $chat_id, $sender, $body );
+		$id = self::insert_message( $chat_id, $sender, $body, $agent_id );
 		$t  = Schema::table( 'chats' );
 		$now = current_time( 'mysql', true );
 		if ( 'user' === $sender ) {
@@ -104,7 +105,7 @@ final class Conversations {
 		global $wpdb;
 		$t   = Schema::table( 'messages' );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, sender, body, created FROM %i WHERE chat_id = %d AND id > %d ORDER BY id ASC LIMIT 200', $t, $chat_id, $after ), ARRAY_A );
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, sender, agent_id, body, created FROM %i WHERE chat_id = %d AND id > %d ORDER BY id ASC LIMIT 200', $t, $chat_id, $after ), ARRAY_A );
 		if ( $senders ) {
 			$rows = array_values( array_filter( $rows, static fn( $r ) => in_array( $r['sender'], $senders, true ) ) );
 		}

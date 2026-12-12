@@ -64,40 +64,44 @@
 	});
 	show((location.hash || '#general').slice(1));
 
-	/* FAQ repeater. */
-	var list = document.getElementById('dastyar-faq');
-	var tpl = document.getElementById('dastyar-faq-tpl');
-	var add = document.getElementById('dastyar-faq-add');
-	if (list && tpl && add) {
-		add.addEventListener('click', function () {
-			var html = tpl.innerHTML.replace(/__i__/g, 'n' + Date.now());
-			list.insertAdjacentHTML('beforeend', html);
+	/* Repeaters (ready answers, operators): add from a <template>, remove a row. */
+	document.querySelectorAll('[data-dastyar-add]').forEach(function (btn) {
+		var name = btn.getAttribute('data-dastyar-add');
+		var list = document.querySelector('[data-dastyar-rows="' + name + '"]');
+		var tpl = document.getElementById('dastyar-' + name + '-tpl');
+		if (!list || !tpl) {
+			return;
+		}
+		btn.addEventListener('click', function () {
+			list.insertAdjacentHTML('beforeend', tpl.innerHTML.replace(/__i__/g, 'n' + Date.now()));
 			var first = list.lastElementChild.querySelector('input');
 			if (first) {
 				first.focus();
 			}
 		});
-		list.addEventListener('click', function (e) {
-			if (e.target.closest('[data-dastyar-remove]')) {
-				e.target.closest('.dastyar-faq__row').remove();
-			}
-		});
-	}
+	});
+	document.addEventListener('click', function (e) {
+		var rm = e.target.closest('[data-dastyar-remove]');
+		if (rm) {
+			rm.closest('.dastyar-row').remove();
+		}
+	});
 
-	/* Media picker. */
-	document.querySelectorAll('[data-dastyar-media]').forEach(function (b) {
-		b.addEventListener('click', function () {
-			if (!window.wp || !wp.media) {
-				return;
-			}
-			var target = document.querySelector(b.getAttribute('data-dastyar-media'));
-			var frame = wp.media({ title: T.choose, multiple: false, library: { type: 'image' } });
-			frame.on('select', function () {
-				var a = frame.state().get('selection').first().toJSON();
-				target.value = (a.sizes && a.sizes.thumbnail ? a.sizes.thumbnail.url : a.url);
-			});
-			frame.open();
+	/* Media picker: data-dastyar-media="#field" or, inside a row, the input next to the button. */
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-dastyar-media]');
+		if (!b || !window.wp || !wp.media) {
+			return;
+		}
+		e.preventDefault();
+		var sel = b.getAttribute('data-dastyar-media');
+		var target = sel ? document.querySelector(sel) : b.parentNode.querySelector('input');
+		var frame = wp.media({ title: T.choose, multiple: false, library: { type: 'image' } });
+		frame.on('select', function () {
+			var a = frame.state().get('selection').first().toJSON();
+			target.value = (a.sizes && a.sizes.thumbnail ? a.sizes.thumbnail.url : a.url);
 		});
+		frame.open();
 	});
 
 	/* Rebuild the index in batches with a progress bar. */
